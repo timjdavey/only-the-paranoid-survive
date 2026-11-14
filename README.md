@@ -40,13 +40,6 @@ What this study adds to [prior work](docs/prior/README.md).
 - What the game gives up, and what checks each gap, is in [limits](docs/design/limits.md).
 - Studies we'd like to run beyond the headline are in [future](docs/design/future.md).
 
-## Repo
-
-- The code is six layers, engine, baselines, skins, forecasters, harness and analysis, each importing only the ones below. See [layout](docs/harness/layout.md).
-- The harness is [inspect_ai](docs/harness/inspect.md). Setup and commands are in [running](docs/harness/running.md).
-- The engine, the public seeds and this repo are public. The held-out skins and held-out seeds are private. See [contamination](docs/harness/contamination.md).
-- Every docs page is listed in the [docs directory](docs/README.md).
-
 ## Results
 
 To come.
