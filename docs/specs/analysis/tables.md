@@ -10,7 +10,7 @@
 def write_results(runs: pd.DataFrame, out: Path, name: str, *, models: Path | None = None,
                   recognition: pd.DataFrame | None = None, plots: bool = False,
                   eci_read_on: date | None = None, dry_run: bool = False) -> list[Path]
-# runs as load_runs gives it. Writes out/<name>.md, out/<name>.csv and, with plots, out/<name>/*.svg.
+# runs as load_runs gives it. Writes out/README.md, out/runs.csv and, with plots, out/plots/*.svg.
 # Returns what it wrote, or with dry_run what it would write
 
 def write_run_csv(runs: pd.DataFrame, path: Path) -> None
@@ -26,9 +26,9 @@ def write_cost(runs: pd.DataFrame, *, models: Path | None = None, seeds: int | N
 
 ### The results page
 
-`out/<name>.md`. The [proof of concept page](../../results/poc.md) holds a hand-written stand-in until its first run rewrites it.
+`out/README.md`, so the folder opens on it, as the [proof of concept page](../../../analysis/poc/README.md) does. The folder names the run, so the files don't.
 
-- **`name` is a bare file stem.** A `name` with a path separator or `..` raises `ValueError`, so nothing lands outside `out`.
+- **`name` titles the page and must be a bare file stem.** A `name` with a path separator or `..` raises `ValueError`.
 - **`write_results` averages epochs first** with [`mean_over_epochs`](runs.md#mean-over-epochs), and keeps the table it was given for the sampling share.
 - **`dry_run` writes nothing.** It builds every table, so it raises what a real run would, and returns the paths a real run would write.
 - **`eci_read_on`** is the date on the ECI plot's credit, see [trend plots](plots.md#trend-plots). With `plots` on, a `models` file that has an `eci` value and no date, `write_results` raises `ValueError` before it writes anything.
@@ -41,7 +41,7 @@ The page has these parts, in this order. A part with no rows is left out.
 | Part | Heading | What it holds |
 |---|---|---|
 | Header | `# Results: <name>` | A fixed template in the code: a line saying the page is written by `paranoid analyse` and never edited by hand, then three bullets that hold on any page. One table per setting and a skin is its name only. Scores run from the Uniform baseline at 0 to the Discerning baseline at 1, with the headline their plain mean. `Tools` is how often each tool was used |
-| Stamp | None | `Written by paranoid analyse from <n> logs at harness version <v> on <date>, see <name>.csv.` Then, when any sample errored, `<k> samples errored and are in no score.` |
+| Stamp | None | `Written by paranoid analyse from <n> logs at harness version <v> on <date>, see runs.csv.` Then, when any sample errored, `<k> samples errored and are in no score.` |
 | One section per setting | `## <setting heading>` | The versions line, the scores table, its legend, then `### Marks` and `### Spread`, then links to that setting's plots |
 | Sensitivity | `## Sensitivity` | One table, see below |
 | Public gap | `## Public gap` | One table |
@@ -70,7 +70,7 @@ The page has these parts, in this order. A part with no rows is left out.
 - **The versions line** under a heading gives `prompt_hash`, `generator_version`, `release` and every `harness_version` among the section's rows. The skin is its name only.
 - **A curve heading** is the heading of a curve's settings without the `own_scale` part, see [noise threshold](#the-noise-threshold-table).
 - **A slug** is a heading or a row's label in lower case, with every run of characters outside `[a-z0-9._]` as one `-`, and none at either end. `example, public, tools none` gives `example-public-tools-none`.
-- **Plots** go under `out/<name>/`, and the page links each from its section, see [plots](plots.md).
+- **Plots** go under `out/plots/`, and the page links each from its section, see [plots](plots.md).
 
 | Plot | File | Written |
 |---|---|---|
@@ -130,7 +130,7 @@ Written when any model has three or more result rows that differ only in `own_sc
 
 ### The run CSV
 
-`out/<name>.csv`, one row per run, in `CSV_COLUMNS` order. Sorted by the key fields, then `scenario`, then `seed_index`, NA first, so the file is stable.
+`out/runs.csv`, one row per run, in `CSV_COLUMNS` order. Sorted by the key fields, then `scenario`, then `seed_index`, NA first, so the file is stable.
 
 | Column | From |
 |---|---|

@@ -35,14 +35,14 @@ def test_am1_dry_run_through_main(logs, tmp_path, capsys, offline, monkeypatch):
     before = files_under(ROOT / "docs")
     assert main(["analyse", "--dry-run", str(logs.folder), "--out", str(tmp_path / "out")]) == 0
     printed = capsys.readouterr().out
-    assert "Read 4 logs" in printed and "Would write:" in printed and str(tmp_path / "out" / "poc.md") in printed
+    assert "Read 4 logs" in printed and "Would write:" in printed and str(tmp_path / "out" / "README.md") in printed
     assert not (tmp_path / "out").exists() and files_under(ROOT / "docs") == before
 
 
 def test_am2_results_is_the_default(logs, tmp_path, offline):
     out = tmp_path / "out"
     assert analyse([str(logs.folder), "--out", str(out), "--name", "t"]) == 0
-    assert [p.name for p in files_under(out)] == ["t.csv", "t.md"]
+    assert [p.name for p in files_under(out)] == ["README.md", "runs.csv"]
 
 
 def test_am3_gap(logs, tmp_path, capsys, offline, helpers):
@@ -90,7 +90,7 @@ def test_am4_the_prices_file_prices_every_poc_llm_row():
 def test_am5_every_subcommand_offline(logs, tmp_path, offline):
     out = str(tmp_path / "out")
     assert analyse(["results", str(logs.folder), "--out", out, "--name", "t"]) == 0
-    assert analyse(["pilot", "--logs", str(tmp_path / "none"), "--out", out]) == 0
+    assert analyse(["pilot", "--logs", str(tmp_path / "none"), "--out", str(tmp_path / "pilot")]) == 0
     assert analyse(["cost", str(logs.folder)]) == 0
     assert analyse(["gap", str(logs.discerning), str(logs.uniform)]) == 0
 
@@ -119,4 +119,4 @@ def test_am7_pilot(tmp_path, capsys, offline):
     wrote = capsys.readouterr().out
     assert would.replace("Would write:", "Wrote:") == wrote
     names = [p.name for p in files_under(out)]
-    assert "results.md" in names and "baseline-order-outputs.csv" in names and "reachable-gain-gains.csv" in names
+    assert "README.md" in names and "baseline-order-outputs.csv" in names and "reachable-gain-gains.csv" in names

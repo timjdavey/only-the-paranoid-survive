@@ -1,6 +1,6 @@
 # Provider findings
 
-What the full run of the [provider checks](provider-checks.md) taught us, on 2026-11-12 and 2026-11-13. The scratch probes and the first example skin results before it are in [model findings](model-findings.md). Tables and plots are in [results](results.md).
+What the full run of the [provider checks](provider-checks.md) taught us, on 2026-11-12 and 2026-11-13. The scratch probes and the first example skin results before it are in [model findings](model-findings.md). Tables and plots are in [results](../../analysis/pilot/README.md).
 
 - **Each finding has three parts,** as in [findings](findings.md): what we saw, what it means and what changed or is still open.
 - **Every Claude call went through the plan token,** so it drew on the plan, not a bill. Haiku 5.5 plays at `off` and Sonnet 5.5 at `low`, as in `poc.toml`.
@@ -155,7 +155,7 @@ What the full run of the [provider checks](provider-checks.md) taught us, on 202
 
 - **Determinism.** The same input twice gave equal output, on both shapes.
 - **Rounding.** The three odds rows rounded 6.5 to 6.6 channels out of view a round, on 98% of rounds. Top pick and the explore rows never did, as they bet no probability.
-- **On the grid,** scored as gain over the Discerning baseline's, pooled over seeds and averaged over the five settings. The baselines here are on the same 20 seeds. The [noise table](results.md#noise) shows them on 1000, where the hedge rule's mean is 0.84 and the Complacent baseline's 0.69:
+- **On the grid,** scored as gain over the Discerning baseline's, pooled over seeds and averaged over the five settings. The baselines here are on the same 20 seeds. The [noise table](../../analysis/pilot/README.md#noise) shows them on 1000, where the hedge rule's mean is 0.84 and the Complacent baseline's 0.69:
 
   | Player | Down switch | One shock | Up switch | Mean |
   |---|---|---|---|---|

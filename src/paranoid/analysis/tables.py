@@ -33,6 +33,7 @@ HEADER = [
 SCORE_COLUMNS = ["Model", *(design_name(s) for s in SCENARIOS), "Headline", "Weakest trait", "Tools"]
 MARK_COLUMNS = {"complacent": "Complacent", "hedge_rule": "Hedge rule", "scout_rule": "Scout rule", "perfect": "Perfect"}
 Plot = tuple[str, str, Callable[[Path], Path]]  # file name, the row it is for, and how to draw it
+PAGE, RUNS, PLOTS = "README.md", "runs.csv", "plots"  # what write_results writes under out
 
 
 def write_results(
@@ -46,7 +47,7 @@ def write_results(
     eci_read_on: date | None = None,
     dry_run: bool = False,
 ) -> list[Path]:
-    """out/<name>.md, out/<name>.csv and with plots out/<name>/*.svg. Returns what it wrote, or would write."""
+    """out/README.md, out/runs.csv and with plots out/plots/*.svg. Returns what it wrote, or would write."""
     if not name or "/" in name or "\\" in name or ".." in name:
         raise ValueError(f"--name must be a bare file stem, got {name!r}")
     rows = load_models(models) if models is not None else None
@@ -54,8 +55,8 @@ def write_results(
         raise ValueError("the models file has eci values, so the ECI plot needs --eci-read-on for Epoch AI's credit")
     averaged = mean_over_epochs(runs)
     text, jobs = page_text(runs, averaged, name, rows, recognition, plots, eci_read_on)
-    files = check_names(out, name, jobs)
-    paths = [out / f"{name}.md", out / f"{name}.csv", *files]
+    files = check_names(out, jobs)
+    paths = [out / PAGE, out / RUNS, *files]
     if dry_run:
         return paths
     out.mkdir(parents=True, exist_ok=True)
@@ -66,14 +67,14 @@ def write_results(
     return paths
 
 
-def check_names(out: Path, name: str, jobs: list[Plot]) -> list[Path]:
+def check_names(out: Path, jobs: list[Plot]) -> list[Path]:
     """Each plot's path, after checking no two share one."""
     seen: dict[str, str] = {}
     for file, row, _ in jobs:
         if file in seen:
             raise ValueError(f"two plots would share the name {file}: {seen[file]} and {row}")
         seen[file] = row
-    return [out / name / file for file, _, _ in jobs]
+    return [out / PLOTS / file for file, _, _ in jobs]
 
 
 LATER = ("game_rounds", "tools", "warm_up", "rolling", "tool_choice", "inertia", "prompt_hash", "generator_version", "release")
@@ -127,15 +128,15 @@ def page_text(runs, averaged, name, models, recognition, plots, eci_read_on) -> 
         if sum(compared(o.setting) == compared(k.setting) and o.model == k.model and o.reasoning == k.reasoning for o in keys) > 1
     }
     label_of = lambda key: row_label(key, key in twins)  # noqa: E731
-    lines = [f"# Results: {name}", "", *HEADER, "", stamp(runs, averaged, name), ""]
+    lines = [f"# Results: {name}", "", *HEADER, "", stamp(runs, averaged), ""]
     jobs: list[Plot] = []
-    link = (lambda file: f"Plot: [{file}]({name}/{file})") if plots else None
+    link = (lambda file: f"Plot: [{file}]({PLOTS}/{file})") if plots else None
     for setting in settings:
         section_keys = [k for k in ordered if compared(k.setting) == setting]
         lines += setting_section(heading_of[setting], section_keys, averaged, runs, scores, heads, label_of)
         if plots:
             lines += plot_section(
-                heading_of[setting], section_keys, averaged, scores, heads, models, eci_read_on, label_of, jobs, name
+                heading_of[setting], section_keys, averaged, scores, heads, models, eci_read_on, label_of, jobs
             )
     page = Page(ordered, lambda s: heading_of[compared(s)], label_of)
     lines += sensitivity(averaged, page) + public_gaps(averaged, page) + skin_sensitivity(averaged, page)
@@ -146,11 +147,11 @@ def page_text(runs, averaged, name, models, recognition, plots, eci_read_on) -> 
     return "\n".join(lines).rstrip() + "\n", jobs
 
 
-def stamp(runs: pd.DataFrame, averaged: pd.DataFrame, name: str) -> str:
+def stamp(runs: pd.DataFrame, averaged: pd.DataFrame) -> str:
     versions = ", ".join(sorted(set(runs["harness_version"].dropna())))
     when = runs["started"].max().date().isoformat() if len(runs) else "no date"
     count = len(runs.attrs.get("report", {}).get("read", [])) or runs["log"].nunique()
-    text = f"Written by paranoid analyse from {count} logs at harness version {versions} on {when}, see {name}.csv."
+    text = f"Written by paranoid analyse from {count} logs at harness version {versions} on {when}, see {RUNS}."
     errored = int(averaged["errored"].sum())
     return text + (f" {errored} samples errored and are in no score." if errored else "")
 
@@ -235,7 +236,7 @@ def spread_table(keys, rows, runs, label_of) -> list[str]:
     return markdown_table(columns, body)
 
 
-def plot_section(title, keys, averaged, scores, heads, models, eci_read_on, label_of, jobs, name) -> list[str]:
+def plot_section(title, keys, averaged, scores, heads, models, eci_read_on, label_of, jobs) -> list[str]:
     """Queue this setting's plots and return the lines that link them."""
     base = slug(title)
     files = []
@@ -254,4 +255,4 @@ def plot_section(title, keys, averaged, scores, heads, models, eci_read_on, labe
                 draw = lambda path, x=x: trend_plot(heads_here, models, x, path, eci_read_on=eci_read_on)  # noqa: E731
                 jobs.append((file, title, draw))
                 files.append(file)
-    return ["Plots: " + ", ".join(f"[{f}]({name}/{f})" for f in files), ""]
+    return ["Plots: " + ", ".join(f"[{f}]({PLOTS}/{f})" for f in files), ""]

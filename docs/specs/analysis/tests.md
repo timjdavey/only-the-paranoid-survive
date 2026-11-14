@@ -54,9 +54,9 @@ Every test the analysis suite runs, in `tests/analysis/`. Ids start `A` for anal
 
 | Id | Test | Page |
 |---|---|---|
-| AT1 | `write_results` on the fixture writes `<name>.md` titled `# Results: <name>`, with the stamp naming the logs' `harness_version`, the twelve columns in order, one row per result row in models file order with provider rows first, and a legend naming `†` when a run gave up | [tables](tables.md#the-scores-table) |
+| AT1 | `write_results` on the fixture writes `README.md` titled `# Results: <name>`, with the stamp naming the logs' `harness_version`, the twelve columns in order, one row per result row in models file order with provider rows first, and a legend naming `†` when a run gave up | [tables](tables.md#the-scores-table) |
 | AT2 | The CSV has exactly `CSV_COLUMNS`, one row per scored run, `seed` filled on public rows and blank on held-out rows, and no `output` column | [tables](tables.md#the-run-csv) |
-| AT3 | `write_results` twice on the same table gives byte-identical `.md` and `.csv`, and the same bytes again after a line is appended to `<name>.md` between runs | [tables](tables.md#invariants) |
+| AT3 | `write_results` twice on the same table gives byte-identical `.md` and `.csv`, and the same bytes again after a line is appended to `README.md` between runs | [tables](tables.md#invariants) |
 | AT4 | On the held-out fixture, with a `recognition` table built from a CSV holding a planted reply string, no file written holds any of the three seed values, the reply string, a reading, a channel name of the example skin or any run of five words from its `intro` | [tables](tables.md#invariants) |
 | AT5 | `pooled_score` over the CSV's `gain` and `gap` per scenario equals the page's score to two decimals, and the shares of its `notes_rounds`, `compute_rounds` and `rounds` equal the `Tools` cell | [tables](tables.md#invariants) |
 | AT6 | `write_cost` on the `mockllm` log has the columns in the table, `skin` among them, zero usage on a baseline row, `projected` set when `models` and `seeds` are given, a `cost` column only with a `prices` file, and prints nothing. On an edited log with 100 `input_tokens`, 300 `cache_read_tokens` and 0 `cache_write_tokens` a run, `cached_share` is 0.75, and `cost` with a `cache_read` price is lower than with none. On a log at two epochs `runs` counts both and `input` is one epoch's tokens | [tables](tables.md#cost) |
@@ -88,10 +88,10 @@ Engine sections read hand-built CSVs with their cell's columns. Provider section
 
 | Id | Test | Page |
 |---|---|---|
-| AI1 | `write_pilot` on an empty folder writes `results.md` with every heading in `SECTIONS` and `_Not run yet._` under each, and no other file. `SECTIONS` equals the headings of the repo's pilot results page. With `dry_run` it writes nothing | [pilot](pilot.md#writing-the-page) |
+| AI1 | `write_pilot` on an empty folder writes `README.md` with every heading in `SECTIONS` and `_Not run yet._` under each, and no other file. `SECTIONS` equals the headings of the repo's pilot results page. With `dry_run` it writes nothing | [pilot](pilot.md#writing-the-page) |
 | AI2 | With a hand-built `baseline-order.csv`, the Baseline order section has one row per scenario and baseline, an order line that holds, and a `**bold**` line for a planted break. Its files are `baseline-order-outputs.csv` and `baseline-order-orders.csv`. Every section but Baseline order and Reachable gain still reads `_Not run yet._` | [pilot](pilot.md#sections) |
 | AI3 | With a hand-built `recognition.csv` holding a reply column, the section's table has counts and shares over the `round_1` and `round_20` rows, and the reply text appears nowhere in the page or its CSV | [pilot](pilot.md#sections) |
-| AI4 | An existing `results.md` with one heading renamed raises `ValueError` naming it, and the file is unchanged | [pilot](pilot.md#writing-the-page) |
+| AI4 | An existing `README.md` with one heading renamed raises `ValueError` naming it, and the file is unchanged | [pilot](pilot.md#writing-the-page) |
 | AI5 | With an `up-against-down` log of four Up switch runs, two edited to a `sleeper_round` of 9 and 13 and two to 0, the `sleeper` table reports a share of 0.5 and a median of 11. With a `seeds` log beside it that holds the same Up switch ids, the section loads without a duplicate error and its `gaps` table has the One shock against Down switch row | [pilot](pilot.md#reading-the-inputs) |
 | AI6 | With a hand-built `channel-order.csv` of twelve rows for one model, ten valid, two of those with `slipped` 1 and one with neither `matched` nor `slipped`, the Channel order section reports a valid share of 10 in 12, a slip share of 0.2 and an own numbers share of 0.1 | [pilot](pilot.md#sections) |
 | AI7 | With a hand-built `baseline-order.csv` whose Up switch scenario has a reachable gain of 0.2 and whose Down switch scenario has a Bayesian gain percentage of 40%, the Reachable gain section has one row per scenario with a switch or drift and a `**bold**` line for each of the two breaks. Its Up switch then down switch row reads its gains from the `stayer` rows, not `complacent`, and a `bayesian` move share of 0.4 there breaks the third line | [pilot](pilot.md#sections) |
@@ -121,12 +121,12 @@ Engine sections read hand-built CSVs with their cell's columns. Provider section
 | Id | Test | Page |
 |---|---|---|
 | AM1 | The harness's `main(["analyse", "--dry-run", <fixture>])` returns 0, prints the report and the paths it would write, and writes nothing | [command](command.md#dispatch) |
-| AM2 | `analyse([<fixture>, "--out", tmp, "--name", "t"])` writes `t.md` and `t.csv` under `tmp` and nothing elsewhere, the bare form being `results` | [command](command.md#results) |
+| AM2 | `analyse([<fixture>, "--out", tmp, "--name", "t"])` writes `README.md` and `runs.csv` under `tmp` and nothing elsewhere, the bare form being `results` | [command](command.md#results) |
 | AM3 | `analyse(["gap", <discerning log>, <uniform log>])` prints a table with `diff == 1` on every scenario row. With a log that holds two result rows it returns 1 with a message naming the log. With two logs of one key it returns 1 with a message naming the key | [command](command.md#gap) |
 | AM4 | `analyse(["cost", <fixture>])` reads `configs/prices.toml`, prints a `cost` column and the date the prices were read on, and returns 0. With that default patched to a path that is not there it prints the cost columns without `cost`, says no prices were found, and returns 0. `configs/prices.toml` has a `read_on` date and a price for every `llm` row in `configs/models/poc.toml`, each with a cache read price below its input price. With `--prices /nope` it returns 1. `analyse(["results", "/nope"])` returns 1 and prints a message | [command](command.md#cost) |
 | AM5 | Every subcommand runs with the network blocked by a socket monkeypatch and no key in the environment | [command](command.md#invariants) |
 | AM6 | `--name ../x` returns 1 and writes nothing. `--plots` with a models file that has `eci` and no `--eci-read-on` returns 1 and writes nothing | [command](command.md#results) |
-| AM7 | `analyse(["pilot", "--logs", <folder with a baseline-order.csv>, "--out", tmp])` writes `results.md` and the two sections' CSVs under `tmp` and returns 0. With `--dry-run` it prints the same paths and writes nothing | [command](command.md#pilot) |
+| AM7 | `analyse(["pilot", "--logs", <folder with a baseline-order.csv>, "--out", tmp])` writes `README.md` and the two sections' CSVs under `tmp` and returns 0. With `--dry-run` it prints the same paths and writes nothing | [command](command.md#pilot) |
 | AM8 | `paranoid.analysis.__all__` equals the names in the README's Exports table, read from the page itself | [README](README.md#exports) |
 
 ## Property tests

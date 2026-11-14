@@ -89,7 +89,7 @@ def generate_config(row: ModelRow, reasoning: str) -> GenerateConfig
 - **The full study is this command with the full list and the grid**: `paranoid run --models configs/models/full.toml --skins <a>,<b> --seeds held-out --own-scale grid`. The analysis reads the [noise threshold](../analysis/scores.md#noise-threshold) off those logs.
 - **`--only <id>`** runs one row. **`--limit`** caps samples per eval, as inspect does. **`--dry-run`** prints each eval call and runs nothing.
 - **A Timestral row with the extra missing** is skipped with one line saying so, and `run` carries on. A missing key for an LLM row is left to inspect, which fails that eval, and `run` carries on to the next row and returns 1 at the end.
-- **Logs** go to `--log-dir`, named by inspect, one per eval and so one per skin. Each holds the metadata in [dataset](task.md#dataset), so the analysis layer can tell them apart without the config. A log from a held-out skin never leaves the machine, see [contamination](../../harness/contamination.md#public-and-held-out).
+- **Logs** go to `--log-dir`, named by inspect, one per eval and so one per skin. Each holds the metadata in [dataset](task.md#dataset), so the analysis layer can tell them apart without the config. A log from a held-out skin never leaves the private repo, see [contamination](../../harness/contamination.md#public-and-held-out).
 - **The log carries its setting.** `metadata` on the eval puts `reasoning` and `kind` in `EvalLog.eval.metadata`, as neither is in a sample's metadata, and `on` sets nothing a generate config would show. The analysis reads them first and falls back to the config, see [reasoning](../analysis/runs.md#reasoning).
 
 ### `pilot`

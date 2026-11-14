@@ -207,7 +207,7 @@ The [`jev` cell](provider-checks.md#jev-checks), run in full on 2026-11-12: `jev
 
 ## The proof of concept on `amber`
 
-The first scored runs on a held-out skin. `uv run paranoid run --skins amber --seeds 0-15` for each row of [`poc.toml`](../../configs/models/poc.toml) but two, all eight scenarios, public seeds 0 to 15, 40 rounds, notes and compute on, every other task arg at its default. That is 128 runs a row, played on 2026-11-13 from 13:05 to 16:10. Haiku plays at `off` and Sonnet at `low`, as their rows say. The tables are in [results](../results/poc.md). The logs stay on the machine, see [contamination](../harness/contamination.md).
+The first scored runs on a held-out skin. `uv run paranoid run --skins amber --seeds 0-15` for each row of [`poc.toml`](../../configs/models/poc.toml) but two, all eight scenarios, public seeds 0 to 15, 40 rounds, notes and compute on, every other task arg at its default. That is 128 runs a row, played on 2026-11-13 from 13:05 to 16:10. Haiku plays at `off` and Sonnet at `low`, as their rows say. The tables are in [results](../../analysis/poc/README.md). The logs were never committed and went when their workspace was deleted, so the page and its `runs.csv` are the only record. Logs now go in the private repo, see [contamination](../harness/contamination.md).
 
 ### Sonnet scores below the best forecasters and decision models
 

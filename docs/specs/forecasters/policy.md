@@ -53,7 +53,7 @@ TIMESTRAL_POLICIES: Mapping[str, ForecastPolicy]          # read only, the seven
 - **`cache_key`** is the SHA-256 of: `forecaster.key`, the shape of `readings`, its bytes as little-endian float64 in row order, whether `bets` is passed, and its bytes the same way when it is. It is taken before any column is dropped.
 - **A hit never calls the forecaster.** So a rerun replays the same bets and never loads the model. `forecast` twice on one view costs one call.
 - **A file is written whole.** To a temporary name in the same folder, then moved into place, so a run that stops half way leaves no broken file.
-- **The cache is as private as a log.** It holds forecasts of the readings a run saw, so after a held-out run it stays on the machine like the log does, see [contamination](../../harness/contamination.md#public-and-held-out).
+- **The cache is as private as a log.** It holds forecasts of the readings a run saw, so after a held-out run it stays private like the log does, see [contamination](../../harness/contamination.md#public-and-held-out).
 
 ### Rounded out
 

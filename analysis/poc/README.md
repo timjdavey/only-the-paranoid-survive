@@ -6,7 +6,7 @@ Written by `paranoid analyse` from the logs, and never edited by hand.
 - Scores run from the Uniform baseline at 0 to the Discerning baseline at 1, and the headline is their plain mean.
 - `Tools` is how often each tool was used, as a share of rounds played.
 
-Written by paranoid analyse from 14 logs at harness version 0.1.0+71027a4, 0.1.0+ced6610 on 2026-11-13, see poc.csv.
+Written by paranoid analyse from 14 logs at harness version 0.1.0+71027a4, 0.1.0+ced6610 on 2026-11-13, see runs.csv.
 
 ## amber, public
 

@@ -37,18 +37,18 @@ def section_of(text: str, heading: str) -> str:
 
 
 def table(out: Path, section: str, name: str) -> pd.DataFrame:
-    return pd.read_csv(out / "results" / f"{section}-{name}.csv")
+    return pd.read_csv(out / "runs" / f"{section}-{name}.csv")
 
 
 def test_ai1_an_empty_folder(tmp_path):
     out = tmp_path / "out"
-    assert write_pilot(tmp_path / "logs", out, dry_run=True) == [out / "results.md"] and not out.exists()
+    assert write_pilot(tmp_path / "logs", out, dry_run=True) == [out / "README.md"] and not out.exists()
     write_pilot(tmp_path / "logs", out)
-    text = (out / "results.md").read_text()
+    text = (out / "README.md").read_text()
     assert re.findall(r"^## (.+)$", text, re.M) == list(SECTIONS)
     assert all(section_of(text, h).strip() == NOT_RUN for h in SECTIONS)
-    assert [p.name for p in out.rglob("*")] == ["results.md"]
-    page = (ROOT / "docs" / "pilot" / "results.md").read_text()
+    assert [p.name for p in out.rglob("*")] == ["README.md"]
+    page = (ROOT / "analysis" / "pilot" / "README.md").read_text()
     assert re.findall(r"^## (.+)$", page, re.M) == list(SECTIONS)
 
 
@@ -79,13 +79,13 @@ def test_ai2_baseline_order(tmp_path):
     calm = {"complacent": 1.0, "hedge_rule": 0.5}  # the planted break: the hedge rule far below the other two
     csv(logs, "baseline-order", order_rows({"down_switch": down, "no_change": calm}, kinds={"down_switch": "fall"}))
     paths = write_pilot(logs, out)
-    text = (out / "results.md").read_text()
+    text = (out / "README.md").read_text()
     outputs = table(out, "baseline-order", "outputs")
     assert len(outputs) == 5 + 4  # one row per scenario and baseline
     orders = table(out, "baseline-order", "orders")["order"].tolist()
     assert orders[0] == "Down switch: Perfect > Discerning > hedge rule > Complacent > Uniform, holds"
     assert orders[1].startswith("**No change: ") and orders[1].endswith(", breaks**")
-    names = sorted(p.name for p in paths if p.parent.name == "results" and p.name.startswith("baseline-order"))
+    names = sorted(p.name for p in paths if p.parent.name == "runs" and p.name.startswith("baseline-order"))
     assert names == ["baseline-order-orders.csv", "baseline-order-outputs.csv"]
     for heading in SECTIONS:
         if heading not in ("Baseline order", "Reachable gain"):
@@ -95,11 +95,11 @@ def test_ai2_baseline_order(tmp_path):
 def test_ai4_a_renamed_heading(tmp_path):
     out = tmp_path / "out"
     out.mkdir()
-    page = (ROOT / "docs" / "pilot" / "results.md").read_text().replace("## Noise\n", "## Noisy\n")
-    (out / "results.md").write_text(page)
+    page = (ROOT / "analysis" / "pilot" / "README.md").read_text().replace("## Noise\n", "## Noisy\n")
+    (out / "README.md").write_text(page)
     with pytest.raises(ValueError, match="Noisy"):
         write_pilot(tmp_path / "logs", out)
-    assert (out / "results.md").read_text() == page
+    assert (out / "README.md").read_text() == page
 
 
 def test_ai27_a_long_table_is_capped_on_the_page(tmp_path):
@@ -109,10 +109,10 @@ def test_ai27_a_long_table_is_capped_on_the_page(tmp_path):
     csv(logs, "baseline-order", order_rows({s: players for s in scenarios}))
     write_pilot(logs, out)
     assert len(table(out, "baseline-order", "outputs")) == 4 * 5
-    outputs = section_of((out / "results.md").read_text(), "Baseline order").split("### outputs\n", 1)[1]
+    outputs = section_of((out / "README.md").read_text(), "Baseline order").split("### outputs\n", 1)[1]
     rows = [line for line in outputs.split("\n\n", 1)[0].splitlines() if line.startswith("|")]
     assert len(rows) == 2 + PAGE_ROWS  # the header and its rule, then the capped rows
-    assert f"(results/baseline-order-outputs.csv), {PAGE_ROWS} of 20 rows shown" in outputs
+    assert f"(runs/baseline-order-outputs.csv), {PAGE_ROWS} of 20 rows shown" in outputs
 
 
 def test_ai7_reachable_gain(tmp_path):

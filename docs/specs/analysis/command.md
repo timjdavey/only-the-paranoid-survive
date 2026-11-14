@@ -7,10 +7,10 @@
 ## Interface
 
 ```
-paranoid analyse [results] [logs ...] [--out docs/results] [--name poc]
+paranoid analyse [results] [logs ...] [--out analysis/poc] [--name poc]
                  [--models configs/models/poc.toml] [--recognition logs/pilot/recognition.csv]
                  [--plots] [--eci-read-on YYYY-MM-DD] [--dry-run]
-paranoid analyse pilot [--logs logs/pilot] [--out docs/pilot] [--main <logs>] [--dry-run]
+paranoid analyse pilot [--logs logs/pilot] [--out analysis/pilot] [--main <logs>] [--dry-run]
 paranoid analyse cost [logs ...] [--models configs/models/poc.toml] [--seeds N] [--prices configs/prices.toml]
 paranoid analyse gap <log-a> <log-b>
 ```

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`write_pilot` rewrites [pilot results](../../pilot/results.md) section by section from the CSVs the [pilot cells](../harness/pilot.md) write and the eval logs they leave, so every measure on [engine checks](../../pilot/engine-checks.md) and [provider checks](../../pilot/provider-checks.md) has a table, and the decisions in [decisions](../../pilot/decisions.md) can be typed from them.
+`write_pilot` rewrites [pilot results](../../../analysis/pilot/README.md) section by section from the CSVs the [pilot cells](../harness/pilot.md) write and the eval logs they leave, so every measure on [engine checks](../../pilot/engine-checks.md) and [provider checks](../../pilot/provider-checks.md) has a table, and the decisions in [decisions](../../pilot/decisions.md) can be typed from them.
 
 ## Interface
 
@@ -16,7 +16,7 @@ PAGE_ROWS = 15                        # rows a table shows on the page; its CSV 
 def write_pilot(logs: Path, out: Path, *, main: Path | None = None, dry_run: bool = False) -> list[Path]
 # logs is the folder the cells wrote to: it reads logs/<cell>.csv and logs/<cell>/*.eval.
 # main is a folder of logs from `paranoid run`, for the inertia table.
-# Rewrites out/results.md, writes out/results/<section>-<table>.csv and out/results/<section>-<plot>.svg.
+# Rewrites out/README.md, writes out/runs/<section>-<table>.csv and out/runs/<section>-<plot>.svg.
 # Returns what it wrote, or with dry_run what it would write
 ```
 
@@ -68,9 +68,9 @@ One row per section of the pilot results page, in page order. `SECTIONS` holds t
 
 - **A section whose input is missing** writes `_Not run yet._` under its heading, as the page has now, and the page stays valid. A section with some of its inputs writes the tables it can.
 - **Each table is a `###` heading of its name, the table, and a link to its CSV.** A whole number shows as it is and any other number to three significant places. The CSV holds every digit.
-- **A table shows its first `PAGE_ROWS` rows.** When it has more, its link line says how many, such as `[game-length-length.csv](results/game-length-length.csv), 15 of 117 rows shown`. The CSV keeps every row. 15 shows the 13 reachable gain pass lines and the 6 order lines whole.
-- **Each table also goes to `out/results/<section>-<table>.csv`** and each plot to `out/results/<section>-<plot>.svg`, so the page can link them and a reader can check. `<section>` is the heading's [slug](tables.md#headings-and-file-names), such as `seeds-and-repeats`, and the table and plot names are the ones above.
-- **Headings are `SECTIONS`.** `write_pilot` writes every heading in order and replaces the body under each. When `out/results.md` exists, its `##` headings must equal `SECTIONS`, else `ValueError` naming the odd one, so a new section is a change to the page, this table and `SECTIONS` together.
+- **A table shows its first `PAGE_ROWS` rows.** When it has more, its link line says how many, such as `[game-length-length.csv](runs/game-length-length.csv), 15 of 117 rows shown`. The CSV keeps every row. 15 shows the 13 reachable gain pass lines and the 6 order lines whole.
+- **Each table also goes to `out/runs/<section>-<table>.csv`** and each plot to `out/runs/<section>-<plot>.svg`, so the page can link them and a reader can check. `<section>` is the heading's [slug](tables.md#headings-and-file-names), such as `seeds-and-repeats`, and the table and plot names are the ones above.
+- **Headings are `SECTIONS`.** `write_pilot` writes every heading in order and replaces the body under each. When `out/README.md` exists, its `##` headings must equal `SECTIONS`, else `ValueError` naming the odd one, so a new section is a change to the page, this table and `SECTIONS` together.
 - **`dry_run` writes nothing** and returns the paths a real run would write.
 - **Every rule on [tables](tables.md) holds here**: deterministic bytes, held-out seeds by position, no timeline, no message, no skin text.
 - **Pilot CSVs hold one seed's numbers per row, never a timeline**, see [pilot cells](../harness/pilot.md#shared-rules), so reading them adds nothing a log does not already give away.
@@ -80,7 +80,7 @@ One row per section of the pilot results page, in page order. `SECTIONS` holds t
 - `write_pilot` on an empty folder writes the page with every section `_Not run yet._` and no CSV or SVG.
 - Every measure named on the two pilot pages has a column in some section's table, and every column comes from a score, a log's metadata or a CSV a pilot cell wrote.
 - Every CSV column a section reads is in that cell's Writes line.
-- `SECTIONS` equals the headings of [pilot results](../../pilot/results.md), in order.
+- `SECTIONS` equals the headings of [pilot results](../../../analysis/pilot/README.md), in order.
 - The decisions table in [decisions](../../pilot/decisions.md) is never written by this layer.
 
 ## Not decided

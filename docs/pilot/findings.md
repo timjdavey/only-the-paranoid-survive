@@ -2,7 +2,7 @@
 
 What the pilot has taught us so far, in the order we learned it. Each finding says what we saw, why it matters and what we did about it.
 
-- **The other pilot pages hold the pieces.** [Model findings](model-findings.md) holds what models behind a provider taught us, [decisions](decisions.md) holds each frozen number, [results](results.md) the generated tables and [`TODO.md`](../../TODO.md#pilot) the next steps. This page holds the story that ties them together.
+- **The other pilot pages hold the pieces.** [Model findings](model-findings.md) holds what models behind a provider taught us, [decisions](decisions.md) holds each frozen number, [results](../../analysis/pilot/README.md) the generated tables and [`TODO.md`](../../TODO.md#pilot) the next steps. This page holds the story that ties them together.
 - **Add a finding when a run teaches us something**, scratch or formal. Say the run's settings, so anyone can play it again.
 - **Each finding has three parts.** *Saw* is the numbers and the run behind them. *Means* is why it matters. *Did* or *Open* is what changed or what is still to decide.
 
@@ -19,7 +19,7 @@ What the pilot has taught us so far, in the order we learned it. Each finding sa
 
 ## The engine pilot
 
-Ten cells on 1000 public seeds, no model. Tables in [results](results.md).
+Ten cells on 1000 public seeds, no model. Tables in [results](../../analysis/pilot/README.md).
 
 ### Three scenarios were not worth reading
 

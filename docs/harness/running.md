@@ -50,9 +50,9 @@
 
 ## Logs
 
-- Written to `logs/`, gitignored.
-- A log holds the full prompt and every reading, so logs from a held-out skin or a held-out seed never leave the machine. See [contamination](contamination.md).
-- Published logs come from the example skin on public seeds only and go in `results/logs/`. The proof of concept plays held-out skins, so none of its logs is published.
+- Written to `logs/`, gitignored, so they go when the workspace is deleted. Commit them to the private repo's `logs/` straight after a run. The proof of concept's logs were lost this way, and its `runs.csv` is the only copy.
+- A log holds the full prompt and every reading, so logs from a held-out skin or a held-out seed never leave the private repo. See [contamination](contamination.md).
+- Published logs come from the example skin on public seeds only and go in `analysis/logs/`. The proof of concept plays held-out skins, so none of its logs is published.
 
 ## Cost guard
 

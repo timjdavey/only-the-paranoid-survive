@@ -77,7 +77,7 @@ The secrecy rules, each with the one section that owns it and the tests that pro
 | A held-out skin's text | A failing test names the skin, never its words. A log is as private as its skin, and the analysis writes a skin as its name only | [skins](skins/tests.md), [analysis](analysis/README.md#conventions) | `KL12`, `AT4` |
 | The canary GUID | In no text the model reads | [skins](skins/lint.md#canary) | `KL9`, `KL12` |
 | The engine's error text, or inspect's | The model reads the skin's `bad_call` or `no_call`, never the engine's message or inspect's | [harness](harness/solver.md#refused-calls) | `HS7` |
-| A Timestral forecast of a held-out run | The cache stays on the machine, like the log | [forecasters](forecasters/policy.md#the-cache) | |
+| A Timestral forecast of a held-out run | The cache stays private, like the log | [forecasters](forecasters/policy.md#the-cache) | |
 
 ## Layers
 

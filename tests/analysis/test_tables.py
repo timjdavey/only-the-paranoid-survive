@@ -51,7 +51,7 @@ def tables(text: str, heading: str | None = None) -> list[list[dict[str, str]]]:
 
 def page(runs, out, name="t", **kwargs) -> str:
     write_results(runs, out, name, **kwargs)
-    return (out / f"{name}.md").read_text()
+    return (out / "README.md").read_text()
 
 
 CROSS = ("Sensitivity", "Public gap", "Skin sensitivity", "Noise threshold, ")
@@ -103,11 +103,11 @@ def test_at3_the_same_bytes(logs, tmp_path):
     runs = load_runs([logs.folder])
     out = tmp_path / "out"
     page(runs, out)
-    first = (out / "t.md").read_bytes(), (out / "t.csv").read_bytes()
-    with (out / "t.md").open("a") as file:
+    first = (out / "README.md").read_bytes(), (out / "runs.csv").read_bytes()
+    with (out / "README.md").open("a") as file:
         file.write("a line by hand\n")
     page(runs, out)
-    assert ((out / "t.md").read_bytes(), (out / "t.csv").read_bytes()) == first
+    assert ((out / "README.md").read_bytes(), (out / "runs.csv").read_bytes()) == first
 
 
 def test_at4_nothing_secret_is_written(held_out, tmp_path):
@@ -142,7 +142,7 @@ def test_at5_the_page_pools_from_the_csv(logs, tmp_path, helpers):
     tooled = helpers.edit(logs.mockllm, tmp_path / "tooled.eval", with_tools)
     out = tmp_path / "out"
     text = page(load_runs([logs.folder, tooled]), out)
-    csv = pd.read_csv(out / "t.csv", keep_default_na=False)
+    csv = pd.read_csv(out / "runs.csv", keep_default_na=False)
     for title in headings(text):
         rows = tables(text, f"## {title}")[0]
         tools = "none" if title.endswith("tools none") else "notes,compute"
@@ -231,7 +231,7 @@ def test_at10_the_noise_threshold_table(logs, tmp_path, helpers):
     found = noise_threshold(mean_over_epochs(runs), key_of(folder / "1.0.eval"))
     assert cell(row["Threshold"]) == pytest.approx((found.snr, found.lo, found.hi), abs=0.05)
     assert row["Settings"] == "4"
-    assert (tmp_path / "out" / "t" / "example-public-rounds-20-tools-none-noise.svg").exists()
+    assert (tmp_path / "out" / "plots" / "example-public-rounds-20-tools-none-noise.svg").exists()
     curve_logs(
         logs.mockllm, folder, helpers, scales=[1.0, 2.0], prefix="mock-"
     )  # a second model with two settings beside the first's four
@@ -245,7 +245,7 @@ def test_at11_the_csv_groups_to_the_sections(logs, tmp_path, helpers):
     tooled = helpers.edit(logs.mockllm, tmp_path / "a" / "tooled.eval", with_tools)
     out = tmp_path / "out"
     text = page(load_runs([logs.mockllm, tooled]), out)
-    csv = pd.read_csv(out / "t.csv", keep_default_na=False, dtype=str)
+    csv = pd.read_csv(out / "runs.csv", keep_default_na=False, dtype=str)
     setting = [
         "model",
         "reasoning",
