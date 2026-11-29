@@ -73,14 +73,21 @@ Every test the analysis suite runs, in `tests/analysis/`. Ids start `A` for anal
 | AT17 | Two logs of one model that differ only in `harness_version` share one section, each `Model` cell ends ` at <its version>`, and the versions line lists both. Two rows of one model at `low` and `high`, with `plots` on, give two strip plots with different names | [tables](tables.md#the-scores-table) |
 | AT18 | Two logs in one section, each with one errored sample on a different seed: every `### Marks` cell equals the `complacent` mark of `scenario_scores` on the untouched fixture, so neither errored seed loses its mark | [tables](tables.md#the-scores-table) |
 | AT19 | `markdown_table` with a cell holding a pipe and one holding a line break writes the pipe after a backslash and the break as a space, and every line of the table has the same number of unescaped pipes | [tables](tables.md#invariants) |
+| AT20 | `write_results` on the fixture writes `marks.csv` third, with every field of `Setting` but `harness_version`, one row per scenario, `seeds` of 5 and the four marks equal to `scenario_scores`'. `read_runs` on the folder gives `kind` from the model string, `errored` false and `uniform` 0, and its `scenario_scores` and `headlines` equal the logs' in score, bar, mark, retry share and flag. With `marks.csv` gone every mark is NA. A `runs.csv` with columns missing raises `ValueError` naming them | [tables](tables.md#reading-a-folder-back) |
+| AT21 | `write_plots` on a copy of a folder `write_results` wrote with plots on, the copy holding no plot, writes the same file names in the same order with the same bytes, changes no other file, and with `dry_run` returns the same paths and writes nothing | [tables](tables.md#reading-a-folder-back) |
+| AT22 | The `mockllm` log, a copy of it at `tool_choice auto` and a baseline log give two sections and one group: seven comparison plots named `<group slug>-<plot>.svg` in the order the table gives, one `Plots of every row` line above the first section, and a leaderboard that names the copy with `, tool_choice auto` after its label. One log alone gives no group, no comparison plot and no such line | [tables](tables.md#groups) |
 
 ## Plots
 
 | Id | Test | Page |
 |---|---|---|
-| AP1 | Each of the four plot functions writes an SVG that parses as XML, and twice on the same inputs gives equal bytes | [plots](plots.md#every-plot) |
+| AP1 | Each of the four plot functions of [plots](plots.md) writes an SVG that parses as XML, and twice on the same inputs gives equal bytes | [plots](plots.md#every-plot) |
 | AP2 | The ECI trend plot's SVG contains `Epoch AI`, `CC BY 4.0` and the date passed, and the title of a strip plot contains the skin name and seed set and no seed value | [plots](plots.md#trend-plots) |
 | AP3 | `trend_plot` with `x="eci"` and no `eci_read_on` raises `ValueError`. A model row with no `eci` is named in the footer and has no point | [plots](plots.md#trend-plots) |
+| AP4 | Each of the seven comparison plots, the trait grid counted with and without `against`, writes an SVG that parses as XML and holds its title, and twice on the same inputs gives equal bytes | [comparison plots](comparison-plots.md#every-comparison-plot) |
+| AP5 | The leaderboard on the fixture holds every row's model string and its headline to two decimals, the names of the two baselines at 0 and 1 and of the three marks, a legend of the kinds played and no other, and no seed value | [comparison plots](comparison-plots.md#leaderboard) |
+| AP6 | The gap plot's axis names the `mockllm` row as the reference. With one baseline's seeds moved so it shares none, the footer names that row. With no `llm` row the reference is the row with the best headline | [comparison plots](comparison-plots.md#gaps) |
+| AP7 | The hold and move plot names each row by its short label and never by its provider path. A plot given `labels` draws those and not the model strings. Every comparison plot draws on a table whose marks are all NA, and names no mark | [comparison plots](comparison-plots.md#every-comparison-plot) |
 
 ## Pilot
 
@@ -121,13 +128,14 @@ Engine sections read hand-built CSVs with their cell's columns. Provider section
 | Id | Test | Page |
 |---|---|---|
 | AM1 | The harness's `main(["analyse", "--dry-run", <fixture>])` returns 0, prints the report and the paths it would write, and writes nothing | [command](command.md#dispatch) |
-| AM2 | `analyse([<fixture>, "--out", tmp, "--name", "t"])` writes `README.md` and `runs.csv` under `tmp` and nothing elsewhere, the bare form being `results` | [command](command.md#results) |
+| AM2 | `analyse([<fixture>, "--out", tmp, "--name", "t"])` writes `README.md`, `runs.csv` and `marks.csv` under `tmp` and nothing elsewhere, the bare form being `results` | [command](command.md#results) |
 | AM3 | `analyse(["gap", <discerning log>, <uniform log>])` prints a table with `diff == 1` on every scenario row. With a log that holds two result rows it returns 1 with a message naming the log. With two logs of one key it returns 1 with a message naming the key | [command](command.md#gap) |
 | AM4 | `analyse(["cost", <fixture>])` reads `configs/prices.toml`, prints a `cost` column and the date the prices were read on, and returns 0. With that default patched to a path that is not there it prints the cost columns without `cost`, says no prices were found, and returns 0. `configs/prices.toml` has a `read_on` date and a price for every `llm` row in `configs/models/poc.toml`, each with a cache read price below its input price. With `--prices /nope` it returns 1. `analyse(["results", "/nope"])` returns 1 and prints a message | [command](command.md#cost) |
 | AM5 | Every subcommand runs with the network blocked by a socket monkeypatch and no key in the environment | [command](command.md#invariants) |
 | AM6 | `--name ../x` returns 1 and writes nothing. `--plots` with a models file that has `eci` and no `--eci-read-on` returns 1 and writes nothing | [command](command.md#results) |
 | AM7 | `analyse(["pilot", "--logs", <folder with a baseline-order.csv>, "--out", tmp])` writes `README.md` and the two sections' CSVs under `tmp` and returns 0. With `--dry-run` it prints the same paths and writes nothing | [command](command.md#pilot) |
 | AM8 | `paranoid.analysis.__all__` equals the names in the README's Exports table, read from the page itself | [README](README.md#exports) |
+| AM9 | `analyse(["plots", <a folder results wrote>])` reads no log, writes SVGs under the folder's `plots/` and nowhere else, a leaderboard and a strip among them, changes no file that was there, and returns 0. With `--dry-run` it prints the same paths and writes nothing. On a folder with no `runs.csv` it returns 1 and says so | [command](command.md#plots) |
 
 ## Property tests
 

@@ -11,6 +11,21 @@
 - **The skin** is the story the game is dressed in, see the [glossary](../docs/glossary.md#the-study). A player that does not read it sees numbers only.
 - **Notes and compute** are the two tools an LLM gets beside its bets, see [tools](../docs/design/interface.md#tools).
 
+## On a comparison plot
+
+A comparison plot puts every row of one run on one picture, such as the [proof of concept's leaderboard](poc/results.md). Each kind of player has its own colour and its own shape.
+
+| Player | Colour | Shape |
+|---|---|---|
+| LLM | Vermilion | Circle |
+| Decision model | Blue | Square |
+| Forecaster | Green | Triangle |
+| A baseline played as a row | Dark grey | Diamond |
+| The Complacent, hedge rule and Scout rule marks | Grey | A dashed line down a leaderboard, a diamond on a scatter, a row at the foot of a grid |
+
+- **The lines at 0 and 1** are the Uniform and Discerning baselines, as on every plot.
+- **What each plot draws** is in [comparison plots](../docs/specs/analysis/comparison-plots.md).
+
 ## Rule baselines
 
 Each one plays a fixed rule we wrote, with no model and no learning. Two of them set the scale, and the rest are marks to read a model against.

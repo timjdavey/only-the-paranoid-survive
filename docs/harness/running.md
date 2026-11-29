@@ -38,6 +38,7 @@
 | A pilot cell | `uv run paranoid pilot seeds`, one name per check in [engine checks](../pilot/engine-checks.md) or [provider checks](../pilot/provider-checks.md). What each writes is in the [pilot spec](../specs/harness/pilot.md). Add `--workers 8` to split an engine cell's seeds over eight processes, which writes the same file sooner |
 | Browse logs | `inspect view` |
 | Rebuild the results tables and CSVs | `uv run paranoid analyse logs/`, see the [analysis command](../specs/analysis/command.md) |
+| Draw a results folder's plots again, with no log | `uv run paranoid analyse plots analysis/poc` |
 | Rebuild the pilot results | `uv run paranoid analyse pilot` |
 | Tokens and cost per run | `uv run paranoid analyse cost logs/` |
 | The gap between two logs, paired by seed | `uv run paranoid analyse gap a.eval b.eval` |

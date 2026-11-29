@@ -15,6 +15,7 @@ What is published and what is held back, and why.
 | Logs from a held-out skin or a held-out seed | The same private repo, under `PARANOID_LOGS`. Committed there after each run, as `logs/` is gitignored and goes with its workspace | No |
 | Results pages | `analysis/` | Yes, scores per scenario with skin names only |
 | Run CSVs | `analysis/` | Yes, one row per run: the run score and the gain and gap that pool it, nothing round by round. Held-out seeds by position, not value, see [the run CSV](../specs/analysis/tables.md#the-run-csv) |
+| Marks CSVs and plots | `analysis/` | Yes. The marks are four pooled baseline scores per scenario, as the results page prints them. A plot draws pooled scores and, on a strip, one dot per run. No seed value and nothing round by round, see [the marks CSV](../specs/analysis/tables.md#the-marks-csv) |
 
 ## Why
 

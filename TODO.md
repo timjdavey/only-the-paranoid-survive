@@ -10,6 +10,10 @@ From the proof of concept on `amber`, 14 rows played on 2026-11-13, see [the fin
 - **Gemini is still out.** `gemini-3.5-flash-lite` was not played, as its key is on the free tier and Google's terms are unread, see [the Google key](docs/pilot/model-findings.md#the-google-key-works-on-the-free-tier).
 - **Decide whether a bad sum's refusal says the sum.** Haiku gave up on 15 of 128 runs, each on ten bets that missed 100, which costs it 0.07 of mean run score, see [Haiku gives up](docs/pilot/model-findings.md#haiku-gives-up-on-one-run-in-eight). A change to the tool text needs a new pilot.
 - **Claude spent $10.93 of the $25 allowed,** of the account's $35, so about $24 is left. Sonnet cost $10.09 for 128 runs and Haiku $0.70.
+- **Draw play over rounds for the full run.** The share of the budget on the best channel, round by round from the round a change starts, is the plot that would show what a row does. It needs the bets, which are only in the logs, and a ruling on whether a mean over seeds of a held-out skin can be published, see [what the plots cannot show](analysis/poc/results.md#what-these-plots-cannot-show).
+- **The proof of concept's `marks.csv` is to two decimals,** copied from the page's Marks tables as the logs were gone. A replay of `amber` analysed from its logs writes it in full, see [the marks CSV](docs/specs/analysis/tables.md#the-marks-csv).
+- **Decide whether a comparison plot shows a flag,** and whether the results page shows any plot inline, see [not decided](docs/specs/analysis/comparison-plots.md#not-decided).
+- **Put the leaderboard under Results in the root `README.md`,** which still reads "To come."
 
 From the provider checks, see [provider findings](docs/pilot/provider-findings.md):
 - **Fill the provider rows in [decisions](docs/pilot/decisions.md).** Each finding names the decision its numbers point to. Inertia has no cell, as it reads proof of concept logs.

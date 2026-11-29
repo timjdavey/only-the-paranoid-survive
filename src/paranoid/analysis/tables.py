@@ -4,7 +4,6 @@ The page is built in memory from the logs alone, every file name is checked befo
 page is never read first, so the same logs give the same bytes.
 """
 
-from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 
@@ -14,10 +13,12 @@ from paranoid.engine import SCENARIOS
 from paranoid.harness import ModelRow, load_models
 
 from .gap_tables import Page, noise_tables, public_gaps, sensitivity, skin_sensitivity
-from .keys import ResultKey, Setting, compared, keys_in, label, rows_of
-from .names import DEFAULTS, bar, design_name, heading, markdown_table, number, row_label, slug
-from .plots import noise_plot, profile_plot, strip_plot, trend_plot
-from .pool import by_scenario, pooled, scored, share
+from .keys import rows_of
+from .layout import Layout, layout_of
+from .marks import marks_csv_text, marks_of, read_runs
+from .names import bar, design_name, markdown_table, number
+from .plot_files import MARKS_FILE, PAGE, PLOTS, RUNS, Plot, check_names, links, noise_jobs, plot_jobs
+from .pool import scored, share
 from .run_csv import run_csv_text
 from .runs import mean_over_epochs
 from .scores import RETRY_FLAG, headlines, scenario_scores
@@ -32,8 +33,6 @@ HEADER = [
 ]
 SCORE_COLUMNS = ["Model", *(design_name(s) for s in SCENARIOS), "Headline", "Weakest trait", "Tools"]
 MARK_COLUMNS = {"complacent": "Complacent", "hedge_rule": "Hedge rule", "scout_rule": "Scout rule", "perfect": "Perfect"}
-Plot = tuple[str, str, Callable[[Path], Path]]  # file name, the row it is for, and how to draw it
-PAGE, RUNS, PLOTS = "README.md", "runs.csv", "plots"  # what write_results writes under out
 
 
 def write_results(
@@ -47,104 +46,70 @@ def write_results(
     eci_read_on: date | None = None,
     dry_run: bool = False,
 ) -> list[Path]:
-    """out/README.md, out/runs.csv and with plots out/plots/*.svg. Returns what it wrote, or would write."""
+    """out/README.md, out/runs.csv, out/marks.csv and with plots out/plots/*.svg. Returns what it wrote, or would."""
     if not name or "/" in name or "\\" in name or ".." in name:
         raise ValueError(f"--name must be a bare file stem, got {name!r}")
-    rows = load_models(models) if models is not None else None
-    if plots and rows and any(row.eci is not None for row in rows) and eci_read_on is None:
-        raise ValueError("the models file has eci values, so the ECI plot needs --eci-read-on for Epoch AI's credit")
+    rows = models_for(models, plots, eci_read_on)
     averaged = mean_over_epochs(runs)
     text, jobs = page_text(runs, averaged, name, rows, recognition, plots, eci_read_on)
     files = check_names(out, jobs)
-    paths = [out / PAGE, out / RUNS, *files]
+    paths = [out / PAGE, out / RUNS, out / MARKS_FILE, *files]
     if dry_run:
         return paths
     out.mkdir(parents=True, exist_ok=True)
     paths[0].write_text(text, encoding="utf-8")
     paths[1].write_text(run_csv_text(averaged), encoding="utf-8")
-    for path, (_, _, draw) in zip(files, jobs):
-        draw(path)
-    return paths
+    paths[2].write_text(marks_csv_text(averaged), encoding="utf-8")
+    return paths[:3] + drawn(files, jobs)
 
 
-def check_names(out: Path, jobs: list[Plot]) -> list[Path]:
-    """Each plot's path, after checking no two share one."""
-    seen: dict[str, str] = {}
-    for file, row, _ in jobs:
-        if file in seen:
-            raise ValueError(f"two plots would share the name {file}: {seen[file]} and {row}")
-        seen[file] = row
-    return [out / PLOTS / file for file, _, _ in jobs]
+def write_plots(
+    folder: Path, *, models: Path | None = None, eci_read_on: date | None = None, dry_run: bool = False
+) -> list[Path]:
+    """folder/plots/*.svg, drawn from folder/runs.csv and folder/marks.csv, so a folder with no log keeps its plots."""
+    rows = models_for(models, True, eci_read_on)
+    averaged = read_runs(folder)
+    scores, heads = scenario_scores(averaged), headlines(averaged)
+    layout = layout_of(averaged, heads, rows)
+    jobs = [job for found in plot_jobs(averaged, scores, heads, layout, rows, eci_read_on).values() for job in found]
+    jobs += noise_jobs(averaged, noise_tables(averaged, page_of(layout), None)[1])
+    files = check_names(folder, jobs)
+    return files if dry_run else drawn(files, jobs)
 
 
-LATER = ("game_rounds", "tools", "warm_up", "rolling", "tool_choice", "inertia", "prompt_hash", "generator_version", "release")
+def models_for(models: Path | None, plots: bool, eci_read_on: date | None) -> list[ModelRow] | None:
+    rows = load_models(models) if models is not None else None
+    if plots and rows and any(row.eci is not None for row in rows) and eci_read_on is None:
+        raise ValueError("the models file has eci values, so the ECI plot needs --eci-read-on for Epoch AI's credit")
+    return rows
 
 
-def section_order(setting: Setting) -> tuple:
-    """Skin, public first, own_scale unset first then rising, then each later field, a default before any other.
-
-    A field with no default, such as release, sorts by its value, so two settings never tie.
-    """
-    later = []
-    for field in LATER:
-        value = getattr(setting, field)
-        if value is None or (field in DEFAULTS and value == DEFAULTS[field]):
-            later.append((0, ""))
-        else:
-            later.append((1, str(value) if isinstance(value, str) else value))
-    scale = setting.own_scale
-    return (setting.skin, setting.seed_set != "public", scale is not None, scale or 0.0, *later)
+def drawn(files: list[Path], jobs: list[Plot]) -> list[Path]:
+    return [draw(path) for path, (_, _, draw) in zip(files, jobs)]
 
 
-def row_order(keys: list[ResultKey], heads: pd.DataFrame, models: list[ModelRow] | None) -> list[ResultKey]:
-    """The models file's order, provider rows first, else by headline descending. A tie goes to the label."""
-    headline = {key: float(rows_of(heads, key)["headline"].iloc[0]) for key in keys}
-    place: dict[str, tuple[int, int, int]] = {}
-    for index, row in enumerate(models or []):
-        place.setdefault(row.id, (0, 0 if row.kind != "llm" else 1, index))
-    reasoning = {row.id: row.reasoning for row in models or []}
-
-    def order(key: ResultKey) -> tuple:
-        if key.model in place:
-            settings = reasoning[key.model]
-            step = settings.index(key.reasoning) if key.reasoning in settings else len(settings)
-            return (*place[key.model], step, 0.0, label(key), key.setting.harness_version)
-        return (1, 0, 0, 0, -headline[key], label(key), key.setting.harness_version)
-
-    return sorted(keys, key=order)
+def page_of(layout: Layout) -> Page:
+    return Page(layout.keys, layout.heading_of, layout.label_of)
 
 
 def page_text(runs, averaged, name, models, recognition, plots, eci_read_on) -> tuple[str, list[Plot]]:
     scores = scenario_scores(averaged, recognition=recognition)
     heads = headlines(averaged, recognition=recognition)
-    keys = keys_in(scored(averaged))
-    settings = sorted({compared(k.setting) for k in keys}, key=section_order)
-    every = [k.setting for k in keys]
-    heading_of = {s: heading(next(k.setting for k in keys if compared(k.setting) == s), every) for s in settings}
-    ordered = [k for s in settings for k in row_order([k for k in keys if compared(k.setting) == s], heads, models)]
-    twins = {
-        k
-        for k in keys
-        if sum(compared(o.setting) == compared(k.setting) and o.model == k.model and o.reasoning == k.reasoning for o in keys) > 1
-    }
-    label_of = lambda key: row_label(key, key in twins)  # noqa: E731
+    layout = layout_of(averaged, heads, models)
+    found = plot_jobs(averaged, scores, heads, layout, models, eci_read_on) if plots else {}
     lines = [f"# Results: {name}", "", *HEADER, "", stamp(runs, averaged), ""]
-    jobs: list[Plot] = []
-    link = (lambda file: f"Plot: [{file}]({PLOTS}/{file})") if plots else None
-    for setting in settings:
-        section_keys = [k for k in ordered if compared(k.setting) == setting]
-        lines += setting_section(heading_of[setting], section_keys, averaged, runs, scores, heads, label_of)
-        if plots:
-            lines += plot_section(
-                heading_of[setting], section_keys, averaged, scores, heads, models, eci_read_on, label_of, jobs
-            )
-    page = Page(ordered, lambda s: heading_of[compared(s)], label_of)
+    for (where, title), jobs in found.items():
+        lines += links(jobs, f"Plots of every row, {title}") if where == "group" else []
+    for setting in layout.settings:
+        title = layout.heading_of(setting)
+        lines += setting_section(title, layout.section(setting), averaged, runs, scores, heads, layout.label_of)
+        lines += links(found["section", title]) if plots else []
+    page = page_of(layout)
     lines += sensitivity(averaged, page) + public_gaps(averaged, page) + skin_sensitivity(averaged, page)
+    link = (lambda file: f"Plot: [{file}]({PLOTS}/{file})") if plots else None
     noise, curves = noise_tables(averaged, page, link)
-    lines += noise
-    for file, thresholds in curves:
-        jobs.append((file, file, lambda path, t=thresholds: noise_plot(averaged, t, path)))
-    return "\n".join(lines).rstrip() + "\n", jobs
+    every = [job for jobs in found.values() for job in jobs] + noise_jobs(averaged, curves)
+    return "\n".join(lines + noise).rstrip() + "\n", every
 
 
 def stamp(runs: pd.DataFrame, averaged: pd.DataFrame) -> str:
@@ -213,10 +178,8 @@ def legend_of(scores: pd.DataFrame) -> str:
 
 
 def marks_table(rows: pd.DataFrame) -> list[str]:
-    """The fixed baselines' pooled scores per scenario, on the seeds the table scored."""
-    # A mark is the world's, whoever played it, so each seed counts once, from a row that scored it.
-    groups = by_scenario(scored(rows).drop_duplicates(["scenario", "seed_index"]))
-    body = [[design_name(s), *(number(pooled(group, mark)) for mark in MARK_COLUMNS)] for s, group in groups.items()]
+    """The fixed baselines' pooled scores per scenario, on the seeds the table scored. A mark is the world's."""
+    body = [[design_name(row.scenario), *(number(getattr(row, mark)) for mark in MARK_COLUMNS)] for row in marks_of(rows).itertuples()]
     return markdown_table(["Scenario", *MARK_COLUMNS.values()], body)
 
 
@@ -234,25 +197,3 @@ def spread_table(keys, rows, runs, label_of) -> list[str]:
             body.append(cells)
     columns = ["Model", "Scenario", "SD", "10th percentile", "Seeds"] + (["Sampling share"] if shares is not None else [])
     return markdown_table(columns, body)
-
-
-def plot_section(title, keys, averaged, scores, heads, models, eci_read_on, label_of, jobs) -> list[str]:
-    """Queue this setting's plots and return the lines that link them."""
-    base = slug(title)
-    files = []
-    for key in keys:
-        file = f"{base}-strip-{slug(label_of(key))}.svg"
-        jobs.append((file, label_of(key), lambda path, k=key: strip_plot(averaged, k, path)))
-        files.append(file)
-    mine = pd.concat([rows_of(scores, k) for k in keys])
-    jobs.append((f"{base}-profile.svg", title, lambda path: profile_plot(mine, path)))
-    files.append(f"{base}-profile.svg")
-    if models is not None:
-        heads_here = pd.concat([rows_of(heads, k) for k in keys])
-        for x in ("released", "eci"):
-            if any(getattr(row, x) is not None for row in models if row.id in {k.model for k in keys}):
-                file = f"{base}-trend-{x}.svg"
-                draw = lambda path, x=x: trend_plot(heads_here, models, x, path, eci_read_on=eci_read_on)  # noqa: E731
-                jobs.append((file, title, draw))
-                files.append(file)
-    return ["Plots: " + ", ".join(f"[{f}]({PLOTS}/{f})" for f in files), ""]

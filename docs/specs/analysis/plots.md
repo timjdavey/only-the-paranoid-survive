@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Four plots: the strip of run scores behind every bar, the trait profile, the two trend plots and the noise curve. Each is one function from a table to an SVG file. What each shows is in [spread](../../design/scoring.md#spread), [trend plots](../../harness/models.md#trend-plots) and [noise threshold](../../design/scoring.md#noise-threshold).
+Four plots of one row or one setting: the strip of run scores behind every bar, the trait profile, the two trend plots and the noise curve. Each is one function from a table to an SVG file. The seven plots that compare every row of a group are in [comparison plots](comparison-plots.md). What each shows is in [spread](../../design/scoring.md#spread), [trend plots](../../harness/models.md#trend-plots) and [noise threshold](../../design/scoring.md#noise-threshold).
 
 ## Interface
 

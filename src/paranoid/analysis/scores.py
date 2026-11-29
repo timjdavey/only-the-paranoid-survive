@@ -96,15 +96,20 @@ def headlines(runs: pd.DataFrame, *, recognition: pd.DataFrame | None = None) ->
     return pd.DataFrame(rows, columns=columns + ["weakest_score", "flags"])
 
 
+def mean_bar(groups: dict[str, pd.DataFrame]) -> tuple[float, float, float]:
+    """The plain mean of the groups' pooled scores, with its bar: seeds resampled within each group, never across."""
+    rng = fresh_rng()  # one rng, one block of draws per scenario in the order given
+    lo, hi = percentiles(np.mean([draws(group, rng) for group in groups.values()], axis=0))
+    return float(np.mean([pooled(group) for group in groups.values()])), lo, hi
+
+
 def headline_row(key, groups: dict[str, pd.DataFrame], scores: pd.DataFrame) -> dict:
-    rng = fresh_rng()  # one rng, one block of draws per scenario in SCENARIOS order
-    drawn = np.mean([draws(group, rng) for group in groups.values()], axis=0)
-    lo, hi = percentiles(drawn)
+    headline, lo, hi = mean_bar(groups)
     pooled_scores = {scenario: pooled(group) for scenario, group in groups.items()}
     weakest = min(pooled_scores, key=lambda s: pooled_scores[s])  # min keeps the first of a tie
     mine = rows_of(scores, key)
     return {
-        "headline": float(np.mean(list(pooled_scores.values()))),
+        "headline": headline,
         "lo": lo,
         "hi": hi,
         "scenarios": len(groups),

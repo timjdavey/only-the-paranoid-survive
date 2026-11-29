@@ -234,7 +234,8 @@ The first scored runs on a held-out skin. `uv run paranoid run --skins amber --s
 - **A forecaster with one explore point beats every model.** `explore-1` leads at 0.84, as it did in the [Timestral cell](provider-findings.md#timestral-one-explore-point-pays-and-joint-forecasting-adds-nothing). `odds-alone` and `odds-bet-aware` match `odds`, so forecasting each channel on its own still adds nothing.
 - **The wording lands.** On No change Haiku's mean top bet is 84 of 100 and Sonnet's is 85, against 95 for Haiku on the example skin. So `amber` states the price fact nearly as well, see [one sentence fixes it](#one-sentence-fixes-it-and-only-its-price-half-matters).
 - **The flags are the two the pilot already knew.** Haiku's ‡ is the retry share counting its code turns, 0.28 here, see [the retry share](provider-findings.md#the-retry-share-flags-haiku-for-running-code). Sonnet's § comes from the recognition lint in the pilot's logs, not from these runs, see [recognition](provider-findings.md#recognition-no-reply-named-the-study).
-- **Means.** On a held-out skin, the best plain reader of the numbers beats the best Claude by 0.09, and two decision models with no text and no tools beat it too. The gap is on the switches, where Doubt is Sonnet's weakest trait.
+- **The plots are in [results](../../analysis/poc/results.md).** Paired by seed, six rows beat Sonnet with a bar clear of 0. `reax-1-20261021` is not one of them, at +0.02 with a bar that crosses 0.
+- **Means.** On a held-out skin, the best plain reader of the numbers beats the best Claude by 0.09, and a decision model with no text and no tools beats it too. The gap is on the switches, where Doubt is Sonnet's weakest trait.
 
 ### Haiku gives up on one run in eight
 

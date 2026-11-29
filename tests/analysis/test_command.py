@@ -42,7 +42,7 @@ def test_am1_dry_run_through_main(logs, tmp_path, capsys, offline, monkeypatch):
 def test_am2_results_is_the_default(logs, tmp_path, offline):
     out = tmp_path / "out"
     assert analyse([str(logs.folder), "--out", str(out), "--name", "t"]) == 0
-    assert [p.name for p in files_under(out)] == ["README.md", "runs.csv"]
+    assert [p.name for p in files_under(out)] == ["README.md", "marks.csv", "runs.csv"]
 
 
 def test_am3_gap(logs, tmp_path, capsys, offline, helpers):
@@ -120,3 +120,21 @@ def test_am7_pilot(tmp_path, capsys, offline):
     assert would.replace("Would write:", "Wrote:") == wrote
     names = [p.name for p in files_under(out)]
     assert "README.md" in names and "baseline-order-outputs.csv" in names and "reachable-gain-gains.csv" in names
+
+
+def test_am9_plots_from_a_folder_with_no_log(logs, tmp_path, capsys, offline):
+    out = tmp_path / "out"
+    assert analyse([str(logs.folder), "--out", str(out), "--name", "t"]) == 0
+    before = {p: p.read_bytes() for p in files_under(out)}
+    capsys.readouterr()
+    assert analyse(["plots", str(out), "--dry-run"]) == 0
+    would = capsys.readouterr().out
+    assert files_under(out) == list(before) and "Would write:" in would and "Read " not in would
+    assert analyse(["plots", str(out)]) == 0
+    assert capsys.readouterr().out == would.replace("Would write:", "Wrote:")
+    added = [p for p in files_under(out) if p not in before]
+    assert added and all(p.parent == out / "plots" and p.suffix == ".svg" for p in added)
+    assert any(p.name.endswith("-leaderboard.svg") for p in added) and any("-strip-" in p.name for p in added)
+    assert all(p.read_bytes() == data for p, data in before.items())
+    assert analyse(["plots", str(tmp_path / "empty")]) == 1
+    assert "no runs.csv" in capsys.readouterr().out

@@ -143,6 +143,11 @@ Use these words in prose and in code. Add a word here before using it on any oth
 | Conviction | The Switch then shock scenario score. Holding a plan it just chose through a dip that passes |
 | Recall | The Up switch then down switch scenario score. Going back to a plan it has seen pay when the change undoes itself |
 | Trait profile | A model's scores across scenarios, one per trait. The signal the headline combines |
+| Hold scenario | No change or One shock, where holding is right from the first round to the last, so the Complacent baseline scores 1. See [traits](design/scoring.md#traits) |
+| Move scenario | One of the other six scenarios, where the best channel changes and a model must move to score |
+| Hold score, move score | The plain mean of a model's two hold scenario scores, and of its six move scenario scores. A way to read the trait profile as two numbers, never a headline. See [comparison plots](specs/analysis/comparison-plots.md#every-comparison-plot) |
+| Comparison group | The result rows that share a skin, a seed set and a noise setting, however each was played. What one comparison plot shows. See [groups](specs/analysis/tables.md#groups) |
+| Comparison plot | A plot with every row of a comparison group on it: the leaderboard, the trait grids, hold and move, the tensions, the stars and the gaps. See [comparison plots](specs/analysis/comparison-plots.md) |
 | Error bar | How sure we are of a score. The 2.5th to 97.5th percentiles of the score over resamples of the seeds, a percentile bootstrap, so it shrinks with more seeds (epistemic uncertainty). Never SD over √seeds, as a pooled ratio is not a mean. See [scoring](design/scoring.md#error-bars) |
 | Spread | How far one run lands from another. Does not shrink with more seeds (aleatoric uncertainty). See [scoring](design/scoring.md#spread) |
 | Sampling spread | The part of spread from the model's own draws. Same seed, run again |
