@@ -55,6 +55,7 @@ The trait profile: eight traits on the x axis in `SCENARIOS` order, named by tra
 - **Fixed figure sizes**: the strip plot 12 by 3 inches, the rest 6 by 4. No tight layout that depends on font metrics the machine may not share; margins are set by hand.
 - **One palette** of eight colours, colour-blind safe, used in order. Baseline marks are greys. Text is DejaVu Sans, the font that ships inside matplotlib, with `rcParams["font.family"]` set to it by name and `rcParams["svg.fonttype"]` set to `"path"`. So no plot reads a font from the machine.
 - **The title is the setting's heading**, see [headings and file names](tables.md#headings-and-file-names), so it names the skin, the seed set and every knob off its default. The noise plot's is the curve heading. Nothing else from a skin, and no seed value, appears on any plot. Every string drawn is a [guarded](runs.md#guards) one or a number.
+- **Every baseline mark and line is named in the [key](../../../analysis/key.md).** A mark or line added to a plot gets a row there.
 - **Returns the path written.**
 
 ## Invariants

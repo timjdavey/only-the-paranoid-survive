@@ -14,7 +14,7 @@ Use these words in prose and in code. Add a word here before using it on any oth
 | Model | The system we test: classic LLMs, plus Jev, Timestral etc |
 | Agent | A model while it plays the game |
 | Run | One playthrough of the game |
-| Baseline | A fixed strategy run through the same game and score as the models. A fixed baseline's name always ends in "baseline", so it never reads as a plain adjective. See [baselines](design/baselines.md) |
+| Baseline | A fixed strategy run through the same game and score as the models. A fixed baseline's name always ends in "baseline", so it never reads as a plain adjective. See [baselines](design/baselines.md), and the [key](../analysis/key.md) for the short list |
 | Provider | The harness code that plays one model through the same solver as an LLM. inspect_ai's own for chat LLMs, ours for baselines, Jev and Timestral. `baseline/<name>`, `jev/<model>` or `jev/<endpoint>/<model>`, and `timestral/<policy>` in code. See [inspect](harness/inspect.md#providers) |
 | Perfect baseline | The baseline that knows each round's levels and bets on the best channel. A mark for how much weather luck was on offer, read from the pool. It divides nothing. `baseline/perfect` in code |
 | Discerning baseline | The baseline that knows each channel's base level, so it holds through a shock and moves at a switch. The ceiling: a scenario score of 1. `baseline/discerning` in code |
@@ -23,6 +23,7 @@ Use these words in prose and in code. Add a word here before using it on any oth
 | Hedge rule baseline | A few points on the hedge, the rest on the leader. It switches when the leader falls and the hedge does not rise. The simplest player that reads the tell. `baseline/hedge_rule` in code |
 | Scout rule baseline | A few points on every channel but its pick, the rest on the pick. It moves when another channel's readings beat the pick's for a run of rounds and the hedge is not rising. The hedge rule that explores everywhere. `baseline/scout_rule` in code |
 | Bayesian baseline | A belief in the engine's family over each channel's base level, from its own readings only, through a forecast rule. The best a reader who knows how the world works could do, at one prior on how often it changes. A mark, never the yardstick. `baseline/bayesian` in code. See [bayesian](specs/baselines/bayesian.md) |
+| Rule baselines | The Uniform, Discerning, Complacent, Perfect, hedge rule and Scout rule baselines. Each plays a fixed rule we wrote and keeps no belief, unlike the Bayesian baseline. A group in the [key](../analysis/key.md#rule-baselines) |
 | Blind baselines | The hedge rule, Scout rule and Bayesian baselines. They learn of a change only from their own record, as a model does, so they pay for explore bets and for the rounds it takes to be sure. The Bayesian baseline is the best of them |
 | Timestral top pick | The Timestral baseline that puts 100 on the channel it forecasts highest. `timestral/top-pick` in code |
 | Timestral odds | The Timestral baseline that splits its bets by each channel's chance of being the best. `timestral/odds` in code |

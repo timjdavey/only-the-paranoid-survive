@@ -1,6 +1,8 @@
 # Analysis
 
-What `paranoid analyse` writes from the logs, one folder per kind of run. Each folder opens on a `README.md` page that sums up its runs, and the runs themselves sit beside it. Both are written by `paranoid analyse` and never edited by hand. This page is the only one written by hand.
+What `paranoid analyse` writes from the logs, one folder per kind of run. Each folder opens on a `README.md` page that sums up its runs, and the runs themselves sit beside it. Both are written by `paranoid analyse` and never edited by hand. This page and the key are the only ones written by hand.
+
+- **Reading a graph or a table?** The [key](key.md) says who each line, mark and row is.
 
 | Folder | What's in it |
 |---|---|

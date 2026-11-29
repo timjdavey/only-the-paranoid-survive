@@ -1,6 +1,6 @@
 # Baselines
 
-What each baseline is for. What each one does, exactly, is the [baselines spec](../specs/baselines/README.md).
+What each baseline is for. The short version, to read a graph by, is the [key](../../analysis/key.md). What each one does, exactly, is the [baselines spec](../specs/baselines/README.md).
 
 ## Fixed baselines
 

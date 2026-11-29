@@ -62,6 +62,7 @@ What `paranoid analyse` writes, outside `docs/` in [analysis](../analysis/README
 
 | Page | What's in it |
 |---|---|
+| [Key](../analysis/key.md) | Who is on each graph and table: every baseline and forecaster policy, and how decision models and LLMs differ. Written by hand |
 | [Pilot](../analysis/pilot/README.md) | The pilot's tables and plots, with each table's CSV in `runs/` |
 | [Proof of concept](../analysis/poc/README.md) | The first run of the full harness on `amber`, with one row per run in `runs.csv` |
 
