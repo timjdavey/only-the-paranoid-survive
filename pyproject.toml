@@ -54,7 +54,7 @@ dev = [
     "import-linter>=2.16",
     "pytest-xdist>=3.8.0",
     # The analysis suite builds its fixture logs once across workers, see docs/specs/analysis/tests.md.
-    "filelock>=3.16",
+    "filelock>=4.3.0",
 ]
 
 [build-system]
