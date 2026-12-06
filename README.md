@@ -39,7 +39,7 @@ What this study adds to [prior work](docs/prior/README.md).
 - The agent plays by betting a fixed budget across channels each round. See [interface](docs/design/interface.md).
 - The payout is linear, noise is the difficulty knob, and the agent only sees the channels it bets on. See [mechanics](docs/design/mechanics.md).
 - That engine then has a set of _narrative skins_ around it. So that the model thinks it is a real situation and so is more likely to act accordingly. But also this helps with contamination, as we can publish the game engine but disguise the game skin.
-- We [baseline](docs/design/baselines.md) a model's performance against various strategies. 
+- We [baseline](docs/design/baselines.md) a model's performance against various strategies. The [key](analysis/key.md) lists them. 
 - A model has to respond appropriately in a variety of different [scenarios](docs/design/scenarios.md). The headline scores that one skill. Whether it predicts how an agent does on real work is a claim to test, see [themes](docs/prior/themes.md).
 - We [score](docs/design/scoring.md) each scenario as the share of the gap between the Uniform and Discerning baselines a model earned, pooled over seeds. So 0 is knowing nothing and 1 is knowing the climate. The headline is the plain mean across scenarios, reported with the weakest trait beside it.
 - A pilot settles the knobs, such as how many seeds, before the full run. [Engine checks](docs/pilot/engine-checks.md) run first on timelines and fixed baselines, then [provider checks](docs/pilot/provider-checks.md) with models.
@@ -47,13 +47,6 @@ What this study adds to [prior work](docs/prior/README.md).
 - It has been designed so that we can test [Jev](https://docs.typesafe.ai/introduction) and [Timestral](https://github.com/mistralai/timestral) alongside classic LLMs.
 - What the game gives up, and what checks each gap, is in [limits](docs/design/limits.md).
 - Studies we'd like to run beyond the headline are in [future](docs/design/future.md).
-
-## Repo
-
-- The code is six layers, engine, baselines, skins, forecasters, harness and analysis, each importing only the ones below. See [layout](docs/harness/layout.md).
-- The harness is [inspect_ai](docs/harness/inspect.md). Setup and commands are in [running](docs/harness/running.md).
-- The engine, the public seeds and this repo are public. The held-out skins and held-out seeds are private. See [contamination](docs/harness/contamination.md).
-- Every docs page is listed in the [docs directory](docs/README.md).
 
 ## Results
 

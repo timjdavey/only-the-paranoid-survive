@@ -1,6 +1,6 @@
 # Analysis spec
 
-The analysis is the top layer. It reads `.eval` logs and writes the tables, CSVs and plots in [results](../../results/poc.md) and [pilot results](../../pilot/results.md): the scenario scores with their bars, the headline and weakest trait, the marks the fixed baselines put on every bar, the gaps between models paired by seed, the spread, the public gap and the noise threshold. It reads a log's scores and metadata and never its messages, and it never serialises a timeline. It imports the harness, the engine, inspect_ai's log reader, pandas, matplotlib and scipy, and nothing in it is read by a model. Why each number is reported is in [scoring](../../design/scoring.md), [models](../../harness/models.md#trend-plots) and [contamination](../../harness/contamination.md).
+The analysis is the top layer. It reads `.eval` logs and writes the tables, CSVs and plots in [results](../../../analysis/poc/README.md) and [pilot results](../../../analysis/pilot/README.md): the scenario scores with their bars, the headline and weakest trait, the marks the fixed baselines put on every bar, the gaps between models paired by seed, the spread, the public gap and the noise threshold. It reads a log's scores and metadata and never its messages, and it never serialises a timeline. It imports the harness, the engine, inspect_ai's log reader, pandas, matplotlib and scipy, and nothing in it is read by a model. Why each number is reported is in [scoring](../../design/scoring.md), [models](../../harness/models.md#trend-plots) and [contamination](../../harness/contamination.md).
 
 ## Pages
 
@@ -8,8 +8,9 @@ The analysis is the top layer. It reads `.eval` logs and writes the tables, CSVs
 |---|---|
 | [runs](runs.md) | `load_runs`, the run table with one row per run and its dtypes, `Setting` and `ResultKey`, how two settings are compared, the check against a log's own metrics, how a log is read and what is never read |
 | [scores](scores.md) | Scenario scores, headlines, marks and flags, paired gaps, the public gap, spread and sampling share, switch kinds, the noise threshold |
-| [tables](tables.md) | The results page and its outline, headings and file names, the run CSV and the cost table |
+| [tables](tables.md) | The results page and its outline, headings and file names, groups, the run CSV, the marks CSV, reading a folder back and the cost table |
 | [plots](plots.md) | The strip, profile, trend and noise plots |
+| [comparison plots](comparison-plots.md) | The leaderboard, trait grid, hold and move, tension, star and gap plots, each with every row of a group |
 | [pilot](pilot.md) | What `write_pilot` writes for each section of pilot results |
 | [command](command.md) | `paranoid analyse` and its subcommands |
 | [tests](tests.md) | Every test the analysis suite runs, with the page it checks |
@@ -28,7 +29,9 @@ The analysis is the top layer. It reads `.eval` logs and writes the tables, CSVs
 | `switch_kinds` | Which kind of switch each seed drew | [scores](scores.md) |
 | `noise_threshold`, `Threshold`, `signal_points` | The full study headline and its axis | [scores](scores.md) |
 | `write_results`, `write_run_csv`, `write_cost`, `CSV_COLUMNS` | The results page, its CSV and the cost table | [tables](tables.md) |
+| `write_plots`, `read_runs` | A folder's plots drawn again from its CSVs, and the run table read back from them | [tables](tables.md#reading-a-folder-back) |
 | `strip_plot`, `profile_plot`, `trend_plot`, `noise_plot` | The four plots | [plots](plots.md) |
+| `leaderboard_plot`, `trait_grid`, `hold_move_plot`, `tension_plot`, `star_plot`, `gap_plot` | The comparison plots | [comparison plots](comparison-plots.md) |
 | `write_pilot`, `SECTIONS` | Pilot results from the pilot cells' CSVs and logs, and the page's headings | [pilot](pilot.md) |
 | `REACHABLE_GAIN_FLOOR`, `BAYESIAN_GAIN_PERCENTAGE_FLOOR`, `BAYESIAN_MOVE_SHARE_FLOOR` | The reachable gain check's three pass lines | [pilot](pilot.md) |
 | `analyse` | The `paranoid analyse` entry point | [command](command.md) |
@@ -74,11 +77,17 @@ The analysis imports these from `paranoid.engine`. The engine's side of this bou
       kinds.py       switch_kinds
       threshold.py   noise_threshold, Threshold, signal_points
       run_csv.py     write_run_csv, CSV_COLUMNS
+      marks.py       the marks CSV, and read_runs
       cost.py        write_cost
       names.py       headings, slugs, labels and cells, shared by the page and the plots
-      tables.py      write_results, the outline and the scores table
+      layout.py      the page's sections, rows and groups
+      tables.py      write_results, write_plots, the outline and the scores table
       gap_tables.py  the cross setting tables and the noise threshold table
       plots.py       the four plots
+      plot_files.py  which plots a folder holds, and what each is called
+      plot_rows.py   what the comparison plots share: a row's numbers, its kind's colour, where a label goes
+      comparison_plots.py  the leaderboard and the gaps
+      trait_plots.py the trait grids, hold and move, the tensions and the stars
       pilot/
         __init__.py  write_pilot, SECTIONS, the page
         common.py    each cell's columns, reading a cell, pooling an engine CSV

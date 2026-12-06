@@ -1,15 +1,19 @@
 Keep a running list of TODOs in here.
 
 ## Pilot
-The engine checks are run, see [results](docs/pilot/results.md). Their rows in [decisions](docs/pilot/decisions.md) are accepted as they stand, with the shape knobs off, agreed on 2026-11-12. The [provider checks](docs/pilot/provider-checks.md) are run too, on 2026-11-12 and 13, see [provider findings](docs/pilot/provider-findings.md). Their rows in [decisions](docs/pilot/decisions.md) are empty until you accept them.
+The engine checks are run, see [results](analysis/pilot/README.md). Their rows in [decisions](docs/pilot/decisions.md) are accepted as they stand, with the shape knobs off, agreed on 2026-11-12. The [provider checks](docs/pilot/provider-checks.md) are run too, on 2026-11-12 and 13, see [provider findings](docs/pilot/provider-findings.md). Their rows in [decisions](docs/pilot/decisions.md) are empty until you accept them.
 
 What each step has taught us is in [findings](docs/pilot/findings.md). This list is what to do next.
 
-From the proof of concept on `amber`, 14 rows played on 2026-11-13, see [the finding](docs/pilot/model-findings.md#the-proof-of-concept-on-amber) and [results](docs/results/poc.md):
-- **Play `reax-1.3` once Decision Models has credit.** It answered 402 after 58 of 128 runs, and the account tops up from EUR 1. Then `uv run paranoid run --skins amber --seeds 0-15 --log-dir logs/poc --only jev/decisionmodels/reax-1.3` and `uv run paranoid analyse logs/poc --name poc`. The partial log is in `logs/poc-failed`.
+From the proof of concept on `amber`, 14 rows played on 2026-11-13, see [the finding](docs/pilot/model-findings.md#the-proof-of-concept-on-amber) and [results](analysis/poc/README.md):
+- **Play `reax-1.3` once Decision Models has credit.** It answered 402 after 58 of 128 runs, and the account tops up from EUR 1. Then `uv run paranoid run --skins amber --seeds 0-15 --log-dir logs/poc --only jev/decisionmodels/reax-1.3`. The other rows' logs and the partial log in `logs/poc-failed` were lost with their workspace, so `paranoid analyse logs/poc` would write a page with `reax-1.3` alone. Write it to a scratch `--out` and add its rows to [the page](analysis/poc/README.md) and `runs.csv` by hand.
 - **Gemini is still out.** `gemini-3.5-flash-lite` was not played, as its key is on the free tier and Google's terms are unread, see [the Google key](docs/pilot/model-findings.md#the-google-key-works-on-the-free-tier).
 - **Decide whether a bad sum's refusal says the sum.** Haiku gave up on 15 of 128 runs, each on ten bets that missed 100, which costs it 0.07 of mean run score, see [Haiku gives up](docs/pilot/model-findings.md#haiku-gives-up-on-one-run-in-eight). A change to the tool text needs a new pilot.
 - **Claude spent $10.93 of the $25 allowed,** of the account's $35, so about $24 is left. Sonnet cost $10.09 for 128 runs and Haiku $0.70.
+- **Draw play over rounds for the full run.** The share of the budget on the best channel, round by round from the round a change starts, is the plot that would show what a row does. It needs the bets, which are only in the logs, and a ruling on whether a mean over seeds of a held-out skin can be published, see [what the plots cannot show](analysis/poc/results.md#what-these-plots-cannot-show).
+- **The proof of concept's `marks.csv` is to two decimals,** copied from the page's Marks tables as the logs were gone. A replay of `amber` analysed from its logs writes it in full, see [the marks CSV](docs/specs/analysis/tables.md#the-marks-csv).
+- **Decide whether a comparison plot shows a flag,** and whether the results page shows any plot inline, see [not decided](docs/specs/analysis/comparison-plots.md#not-decided).
+- **Put the leaderboard under Results in the root `README.md`,** which still reads "To come."
 
 From the provider checks, see [provider findings](docs/pilot/provider-findings.md):
 - **Fill the provider rows in [decisions](docs/pilot/decisions.md).** Each finding names the decision its numbers point to. Inertia has no cell, as it reads proof of concept logs.
@@ -59,6 +63,7 @@ The Timestral checks are run, see [Timestral](docs/pilot/provider-findings.md#ti
 - **Run time.** About 115 ms a forecast on CPU, so the `timestral` cell takes about three hours. The thread count makes no difference.
 
 ## Code
+- **Keep logs in the private repo before the full run.** Add `PARANOID_LOGS`, and make `paranoid run --log-dir` and `paranoid pilot --out` default to it when it's set, see [contamination](docs/harness/contamination.md#public-and-held-out). Check whether the `.eval` files are big enough to need Git LFS. The proof of concept's logs were gitignored and went with their workspace, so [its `runs.csv`](analysis/poc/runs.csv) is the only copy.
 - Compare one plot's SVG hash from CI with one made on a Mac before a results page is rebuilt on a second machine. Equal bytes are checked on one machine only, see [plots](docs/specs/analysis/plots.md#verify-before-code).
 - Add the full study's rows to `configs/prices.toml` once their ids are verified. It holds the three `llm` rows of `poc.toml`, read on 2026-11-11, so read them again if weeks pass before the cost check, see [cost](docs/specs/analysis/tables.md#cost).
 - The held-out seed lists in the private repo, see [contamination](docs/harness/contamination.md#two-seed-sets). The public list, 0 to 999, is in `configs/seeds/public.txt`.

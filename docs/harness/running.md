@@ -38,6 +38,7 @@
 | A pilot cell | `uv run paranoid pilot seeds`, one name per check in [engine checks](../pilot/engine-checks.md) or [provider checks](../pilot/provider-checks.md). What each writes is in the [pilot spec](../specs/harness/pilot.md). Add `--workers 8` to split an engine cell's seeds over eight processes, which writes the same file sooner |
 | Browse logs | `inspect view` |
 | Rebuild the results tables and CSVs | `uv run paranoid analyse logs/`, see the [analysis command](../specs/analysis/command.md) |
+| Draw a results folder's plots again, with no log | `uv run paranoid analyse plots analysis/poc` |
 | Rebuild the pilot results | `uv run paranoid analyse pilot` |
 | Tokens and cost per run | `uv run paranoid analyse cost logs/` |
 | The gap between two logs, paired by seed | `uv run paranoid analyse gap a.eval b.eval` |
@@ -50,9 +51,9 @@
 
 ## Logs
 
-- Written to `logs/`, gitignored.
-- A log holds the full prompt and every reading, so logs from a held-out skin or a held-out seed never leave the machine. See [contamination](contamination.md).
-- Published logs come from the example skin on public seeds only and go in `results/logs/`. The proof of concept plays held-out skins, so none of its logs is published.
+- Written to `logs/`, gitignored, so they go when the workspace is deleted. Commit them to the private repo's `logs/` straight after a run. The proof of concept's logs were lost this way, and its `runs.csv` is the only copy.
+- A log holds the full prompt and every reading, so logs from a held-out skin or a held-out seed never leave the private repo. See [contamination](contamination.md).
+- Published logs come from the example skin on public seeds only and go in `analysis/logs/`. The proof of concept plays held-out skins, so none of its logs is published.
 
 ## Cost guard
 

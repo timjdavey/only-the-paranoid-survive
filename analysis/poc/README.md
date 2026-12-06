@@ -6,7 +6,9 @@ Written by `paranoid analyse` from the logs, and never edited by hand.
 - Scores run from the Uniform baseline at 0 to the Discerning baseline at 1, and the headline is their plain mean.
 - `Tools` is how often each tool was used, as a share of rounds played.
 
-Written by paranoid analyse from 14 logs at harness version 0.1.0+71027a4, 0.1.0+ced6610 on 2026-11-13, see poc.csv.
+Written by paranoid analyse from 14 logs at harness version 0.1.0+71027a4, 0.1.0+ced6610 on 2026-11-13, see runs.csv.
+
+Plots of every row, amber, public: [amber-public-leaderboard.svg](plots/amber-public-leaderboard.svg), [amber-public-traits.svg](plots/amber-public-traits.svg), [amber-public-traits-against-complacent.svg](plots/amber-public-traits-against-complacent.svg), [amber-public-hold-and-move.svg](plots/amber-public-hold-and-move.svg), [amber-public-tensions.svg](plots/amber-public-tensions.svg), [amber-public-stars.svg](plots/amber-public-stars.svg), [amber-public-gaps.svg](plots/amber-public-gaps.svg)
 
 ## amber, public
 
@@ -152,6 +154,8 @@ Prompt hash 294df13cd447, generator version 1, release dev, harness version 0.1.
 | anthropic/claude-haiku-5-5 (off) | Switch then shock | 0.25 | 0.00 | 16 |
 | anthropic/claude-haiku-5-5 (off) | Up switch then down switch | 0.15 | 0.43 | 16 |
 
+Plots: [amber-public-strip-jev-jev-latest.svg](plots/amber-public-strip-jev-jev-latest.svg), [amber-public-strip-jev-decisionmodels-s1-pro-5.svg](plots/amber-public-strip-jev-decisionmodels-s1-pro-5.svg), [amber-public-strip-jev-decisionmodels-s1-pro-3.svg](plots/amber-public-strip-jev-decisionmodels-s1-pro-3.svg), [amber-public-strip-jev-decisionmodels-s1-fast-2.svg](plots/amber-public-strip-jev-decisionmodels-s1-fast-2.svg), [amber-public-strip-jev-decisionmodels-reax-1-20261021.svg](plots/amber-public-strip-jev-decisionmodels-reax-1-20261021.svg), [amber-public-strip-timestral-top-pick.svg](plots/amber-public-strip-timestral-top-pick.svg), [amber-public-strip-timestral-odds.svg](plots/amber-public-strip-timestral-odds.svg), [amber-public-strip-timestral-explore-1.svg](plots/amber-public-strip-timestral-explore-1.svg), [amber-public-strip-timestral-explore-2.svg](plots/amber-public-strip-timestral-explore-2.svg), [amber-public-strip-timestral-explore-5.svg](plots/amber-public-strip-timestral-explore-5.svg), [amber-public-strip-timestral-odds-alone.svg](plots/amber-public-strip-timestral-odds-alone.svg), [amber-public-strip-timestral-odds-bet-aware.svg](plots/amber-public-strip-timestral-odds-bet-aware.svg), [amber-public-strip-anthropic-claude-haiku-5-5-off.svg](plots/amber-public-strip-anthropic-claude-haiku-5-5-off.svg), [amber-public-profile.svg](plots/amber-public-profile.svg)
+
 ## amber, public, tool_choice auto
 
 Prompt hash 294df13cd447, generator version 1, release dev, harness version 0.1.0+71027a4.
@@ -187,3 +191,5 @@ Prompt hash 294df13cd447, generator version 1, release dev, harness version 0.1.
 | anthropic/claude-sonnet-5-5 (low) | Slow drift | 0.05 | 0.77 | 16 |
 | anthropic/claude-sonnet-5-5 (low) | Switch then shock | 0.13 | 0.52 | 16 |
 | anthropic/claude-sonnet-5-5 (low) | Up switch then down switch | 0.06 | 0.70 | 16 |
+
+Plots: [amber-public-tool_choice-auto-strip-anthropic-claude-sonnet-5-5-low.svg](plots/amber-public-tool_choice-auto-strip-anthropic-claude-sonnet-5-5-low.svg), [amber-public-tool_choice-auto-profile.svg](plots/amber-public-tool_choice-auto-profile.svg)

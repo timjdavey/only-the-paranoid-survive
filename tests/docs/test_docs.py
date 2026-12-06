@@ -12,10 +12,11 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
-PAGES = sorted([*DOCS.rglob("*.md"), *ROOT.glob("*.md")])
+ANALYSIS = ROOT / "analysis"
+PAGES = sorted([*DOCS.rglob("*.md"), *ANALYSIS.rglob("*.md"), *ROOT.glob("*.md")])
 CODE = sorted([*(ROOT / "src").rglob("*.py"), *(ROOT / "tests").rglob("*.py"), ROOT / "pyproject.toml"])
 MAX_LINES = 300
-WRITTEN = {DOCS / "pilot" / "results.md", *(DOCS / "results").glob("*.md")}  # pages `paranoid analyse` writes
+WRITTEN = set(ANALYSIS.glob("*/README.md"))  # pages `paranoid analyse` writes
 SPECS = [p.parent.name for p in (DOCS / "specs").glob("*/tests.md")]
 BUILT_LAYERS = sorted(layer for layer in SPECS if (ROOT / "tests" / layer).is_dir())
 
@@ -72,7 +73,7 @@ def test_every_link_in_a_page_resolves():
 def test_every_docs_path_in_the_code_resolves():
     problems = []
     for file in CODE:
-        for target in re.findall(r"docs/[\w/.\-]+\.md(?:#[\w\-]+)?", file.read_text()):
+        for target in re.findall(r"(?:docs|(?<![\w/])analysis)/[\w/.\-]+\.md(?:#[\w\-]+)?", file.read_text()):
             problems.append(broken(file, target, ROOT))
     assert not [p for p in problems if p]
 
