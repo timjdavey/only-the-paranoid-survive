@@ -13,7 +13,6 @@ From the proof of concept on `amber`, 14 rows played on 2026-11-13, see [the fin
 - **Draw play over rounds for the full run.** The share of the budget on the best channel, round by round from the round a change starts, is the plot that would show what a row does. It needs the bets, which are only in the logs, and a ruling on whether a mean over seeds of a held-out skin can be published, see [what the plots cannot show](analysis/poc/results.md#what-these-plots-cannot-show).
 - **The proof of concept's `marks.csv` is to two decimals,** copied from the page's Marks tables as the logs were gone. A replay of `amber` analysed from its logs writes it in full, see [the marks CSV](docs/specs/analysis/tables.md#the-marks-csv).
 - **Decide whether a comparison plot shows a flag,** and whether the results page shows any plot inline, see [not decided](docs/specs/analysis/comparison-plots.md#not-decided).
-- **Put the leaderboard under Results in the root `README.md`,** which still reads "To come."
 
 From the provider checks, see [provider findings](docs/pilot/provider-findings.md):
 - **Fill the provider rows in [decisions](docs/pilot/decisions.md).** Each finding names the decision its numbers point to. Inertia has no cell, as it reads proof of concept logs.

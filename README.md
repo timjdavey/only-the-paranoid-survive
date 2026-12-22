@@ -50,6 +50,17 @@ What this study adds to [prior work](docs/prior/README.md).
 
 ## Results
 
-To come.
+These are early indications. The full study has not run yet.
 
+| Stage | Status | Details |
+|---|---|---|
+| Pilot | Done to verify the core engine dynamics. | [findings](docs/pilot/findings.md), [model findings](docs/pilot/model-findings.md), [provider findings](docs/pilot/provider-findings.md), [tables](analysis/pilot/README.md) |
+| Proof of concept | 14 rows on one held-out skin with 16 public seeds a scenario | [what the plots show](analysis/poc/results.md), [tables](analysis/poc/README.md) |
+| Full study | Not run | `analysis/full/`, empty for now |
 
+### What we've seen so far
+
+- **Every player is cautious.** On the poc skin the best 11 rows hold between 0.78 and 0.97 and move between 0.62 and 0.83. So far the lean is towards holding on too long, see [hold and move](analysis/poc/results.md#hold-and-move).
+- **Sonnet is worse than a plain forecaster.** Sonnet 5.5 is ninth of 14 at 0.75. Six forecasters and decision models beat it, led by a Timestral row at 0.84, see [is the gap real](analysis/poc/results.md#is-the-gap-to-sonnet-real). Although this needs to be completed with Opus & Fable (plus larger LLM models to present a real interesting result).
+- **Fixed rules / strategies do remarkably well,** see [baselines](docs/design/baselines.md#fixed-baselines).
+- **The game is not too easy for a model.** On Down switch Haiku scores 0.52 and Sonnet 0.60, against the Bayesian baseline's 0.94, see [the finding](docs/pilot/model-findings.md#with-the-fact-the-game-is-not-too-easy).
