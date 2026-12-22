@@ -55,13 +55,17 @@ The short run before the full study that settles the knobs.
 | [Findings](pilot/findings.md) | What the pilot has taught us so far, why it matters and what changed |
 | [Model findings](pilot/model-findings.md) | The same for models behind a provider: the first probes and the first provider checks |
 | [Provider findings](pilot/provider-findings.md) | What the full run of the provider checks taught us, one finding per check |
-| [Results](pilot/results.md) | The pilot's tables and plots. Written by `paranoid analyse`, never by hand |
 
-## Results
+## Analysis
+
+What `paranoid analyse` writes, outside `docs/` in [analysis](../analysis/README.md). Each folder has a `README.md` page and its runs, written by `paranoid analyse` and never by hand.
 
 | Page | What's in it |
 |---|---|
-| [Proof of concept](results/poc.md) | The first run of the full harness. Written by `paranoid analyse`, never by hand |
+| [Key](../analysis/key.md) | Who is on each graph and table: every baseline and forecaster policy, and how decision models and LLMs differ. Written by hand |
+| [Pilot](../analysis/pilot/README.md) | The pilot's tables and plots, with each table's CSV in `runs/` |
+| [Proof of concept](../analysis/poc/README.md) | The first run of the full harness on `amber`, with one row per run in `runs.csv` and every plot in `plots/` |
+| [Proof of concept, what the plots show](../analysis/poc/results.md) | The clearest plots, each with how to read it and what it means. Written by hand. Start here |
 
 ## Prior work
 

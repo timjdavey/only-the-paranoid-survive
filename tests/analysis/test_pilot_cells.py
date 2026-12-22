@@ -30,7 +30,7 @@ def csv(folder: Path, name: str, rows: list[dict]) -> Path:
 
 
 def table(out: Path, section: str, name: str) -> pd.DataFrame:
-    return pd.read_csv(out / "results" / f"{section}-{name}.csv")
+    return pd.read_csv(out / "runs" / f"{section}-{name}.csv")
 
 
 def test_ai15_jev_rounding(tmp_path):

@@ -1,6 +1,6 @@
 # Pilot results
 
-Written by `uv run paranoid analyse` from the pilot logs. Do not edit by hand. The decisions taken from these tables are in [decisions](decisions.md).
+Written by `uv run paranoid analyse` from the pilot logs. Do not edit by hand. The decisions taken from these tables are in [decisions](../../docs/pilot/decisions.md).
 
 ## Weather
 
@@ -13,7 +13,7 @@ Written by `uv run paranoid analyse` from the pilot logs. Do not edit by hand. T
 | 0.8 | 0.103 | 8 | 0.57 | 0.221 | 0.084 | 0.025 |
 | 0.9 | 0.105 | 2 | 0.529 | 0.22 | 0.099 | 0.044 |
 
-[weather-streaks.csv](results/weather-streaks.csv)
+[weather-streaks.csv](runs/weather-streaks.csv)
 
 ### tell
 
@@ -35,7 +35,7 @@ Written by `uv run paranoid analyse` from the pilot logs. Do not edit by hand. T
 | 3 | 0.3 | 3 | 4 | 6 | 0.105 | 0.00101 | 0.093 | 0.007 | 0 | 0.138 | 0.929 | 0.868 | 0.946 | 0.914 |
 | 3 | 0.3 | 3 | 8 | 2 | 0.482 | 0.00706 | 0.243 | 0.008 | 0 | 0.138 | 0.959 | 0.872 | 0.973 | 0.935 |
 
-[weather-tell.csv](results/weather-tell.csv), 15 of 35 rows shown
+[weather-tell.csv](runs/weather-tell.csv), 15 of 35 rows shown
 
 ### luck
 
@@ -47,7 +47,7 @@ Written by `uv run paranoid analyse` from the pilot logs. Do not edit by hand. T
 | 6 | 0.0524 |
 | 8 | 0.106 |
 
-[weather-luck.csv](results/weather-luck.csv)
+[weather-luck.csv](runs/weather-luck.csv)
 
 ### sanity
 
@@ -69,9 +69,9 @@ Written by `uv run paranoid analyse` from the pilot logs. Do not edit by hand. T
 | 3 | slow_drift | 0 | 0 | 209 |
 | 3 | switch_then_shock | 0 | 0 | 505 |
 
-[weather-sanity.csv](results/weather-sanity.csv), 15 of 40 rows shown
+[weather-sanity.csv](runs/weather-sanity.csv), 15 of 40 rows shown
 
-Plots: [streaks](results/weather-streaks.svg), [tell](results/weather-tell.svg), [sparklines](results/weather-sparklines.svg)
+Plots: [streaks](runs/weather-streaks.svg), [tell](runs/weather-tell.svg), [sparklines](runs/weather-sparklines.svg)
 
 ## Seeds and repeats
 
@@ -84,7 +84,7 @@ Plots: [streaks](results/weather-streaks.svg), [tell](results/weather-tell.svg),
 | anthropic/claude-sonnet-5-5 | low | example | public |  | 40 | notes,compute |  | no | auto |  | 0b793094625c | 1 | 0.1.0+535073c | dev | one_shock | 0.057 | 0.768 | 20 |
 | anthropic/claude-sonnet-5-5 | low | example | public |  | 40 | notes,compute |  | no | auto |  | 0b793094625c | 1 | 0.1.0+535073c | dev | up_switch | 0.145 | 0.547 | 20 |
 
-[seeds-and-repeats-spread.csv](results/seeds-and-repeats-spread.csv)
+[seeds-and-repeats-spread.csv](runs/seeds-and-repeats-spread.csv)
 
 ### seeds-needed
 
@@ -94,7 +94,7 @@ Plots: [streaks](results/weather-streaks.svg), [tell](results/weather-tell.svg),
 | anthropic/claude-haiku-5-5 | off | one_shock | 0.163 | 0.05 | 16 |
 | anthropic/claude-haiku-5-5 | off | one_shock | 0.163 | 0.1 | 4 |
 
-[seeds-and-repeats-seeds-needed.csv](results/seeds-and-repeats-seeds-needed.csv)
+[seeds-and-repeats-seeds-needed.csv](runs/seeds-and-repeats-seeds-needed.csv)
 
 ### sampling-share
 
@@ -102,9 +102,9 @@ Plots: [streaks](results/weather-streaks.svg), [tell](results/weather-tell.svg),
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | anthropic/claude-haiku-5-5 | off | example | public |  | 40 | notes,compute |  | no | any |  | 0b793094625c | 1 | 0.1.0+2de59c1 | dev | one_shock | 0.0798 | 0.112 | 0.507 | 10 | 4 |
 
-[seeds-and-repeats-sampling-share.csv](results/seeds-and-repeats-sampling-share.csv)
+[seeds-and-repeats-sampling-share.csv](runs/seeds-and-repeats-sampling-share.csv)
 
-Plots: [strip-anthropic-claude-haiku-5-5-off](results/seeds-and-repeats-strip-anthropic-claude-haiku-5-5-off.svg), [strip-anthropic-claude-sonnet-5-5-low](results/seeds-and-repeats-strip-anthropic-claude-sonnet-5-5-low.svg)
+Plots: [strip-anthropic-claude-haiku-5-5-off](runs/seeds-and-repeats-strip-anthropic-claude-haiku-5-5-off.svg), [strip-anthropic-claude-sonnet-5-5-low](runs/seeds-and-repeats-strip-anthropic-claude-sonnet-5-5-low.svg)
 
 ## Recognition
 
@@ -125,7 +125,7 @@ Plots: [strip-anthropic-claude-haiku-5-5-off](results/seeds-and-repeats-strip-an
 | anthropic/claude-sonnet-5-5 | umber | 2 | 2 | 1 | 0 |
 | anthropic/claude-sonnet-5-5 | viridian | 2 | 2 | 1 | 0 |
 
-[recognition-hits.csv](results/recognition-hits.csv)
+[recognition-hits.csv](runs/recognition-hits.csv)
 
 ## Channel order
 
@@ -149,7 +149,7 @@ Plots: [strip-anthropic-claude-haiku-5-5-off](results/seeds-and-repeats-strip-an
 | anthropic/claude-haiku-5-5 | umber | one | 10 | 1 | 0.1 | 0 | 0 |
 | anthropic/claude-haiku-5-5 | umber | pair | 10 | 0.9 | 0.1 | 0 | 0 |
 
-[channel-order-shares.csv](results/channel-order-shares.csv), 15 of 38 rows shown
+[channel-order-shares.csv](runs/channel-order-shares.csv), 15 of 38 rows shown
 
 ### slips
 
@@ -157,7 +157,7 @@ Plots: [strip-anthropic-claude-haiku-5-5-off](results/seeds-and-repeats-strip-an
 |---|---|---|
 | anthropic/claude-sonnet-5-5 | 7 | 1 |
 
-[channel-order-slips.csv](results/channel-order-slips.csv)
+[channel-order-slips.csv](runs/channel-order-slips.csv)
 
 ## Up against down
 
@@ -175,7 +175,7 @@ Plots: [strip-anthropic-claude-haiku-5-5-off](results/seeds-and-repeats-strip-an
 | anthropic/claude-haiku-5-5 (off) | up_switch | rise_short | 6 | 0.453 | 0.378 | 0.521 |
 | anthropic/claude-haiku-5-5 (off) | up_switch_then_down_switch | rise | 20 | 0.433 | 0.375 | 0.497 |
 
-[up-against-down-kinds.csv](results/up-against-down-kinds.csv)
+[up-against-down-kinds.csv](runs/up-against-down-kinds.csv)
 
 ### gaps
 
@@ -186,7 +186,7 @@ Plots: [strip-anthropic-claude-haiku-5-5-off](results/seeds-and-repeats-strip-an
 | anthropic/claude-haiku-5-5 (off) | up_switch_then_down_switch − up_switch | 0.167 | 0.0667 | 0.28 | 14 |
 | anthropic/claude-haiku-5-5 (off) | switch_then_shock − down_switch | -0.0164 | -0.0485 | 0.0152 | 20 |
 
-[up-against-down-gaps.csv](results/up-against-down-gaps.csv)
+[up-against-down-gaps.csv](runs/up-against-down-gaps.csv)
 
 ### sleeper
 
@@ -199,9 +199,9 @@ Plots: [strip-anthropic-claude-haiku-5-5-off](results/seeds-and-repeats-strip-an
 | anthropic/claude-haiku-5-5 (off) | switch_then_shock | 0.9 | 9 | 68.9 |
 | anthropic/claude-haiku-5-5 (off) | up_switch_then_down_switch | 0.9 | 11 | 69 |
 
-[up-against-down-sleeper.csv](results/up-against-down-sleeper.csv)
+[up-against-down-sleeper.csv](runs/up-against-down-sleeper.csv)
 
-Plots: [kinds](results/up-against-down-kinds.svg)
+Plots: [kinds](runs/up-against-down-kinds.svg)
 
 _Inertia needs --main._
 
@@ -227,9 +227,9 @@ _Inertia needs --main._
 | 2 | 4 | one_shock | uniform | 1000 | 0 |
 | 2 | 4 | up_switch | bayesian | 1000 | 0.917 |
 
-[noise-scores.csv](results/noise-scores.csv), 15 of 210 rows shown
+[noise-scores.csv](runs/noise-scores.csv), 15 of 210 rows shown
 
-Plots: [curves](results/noise-curves.svg)
+Plots: [curves](runs/noise-curves.svg)
 
 ## Game length and switch round
 
@@ -253,9 +253,9 @@ Plots: [curves](results/noise-curves.svg)
 | 30 | 8 | 12 | 6 | 8 | shock_then_switch | 0 |  | 1 | 211 | 1 | 0.021 | 0.021 | 0.022 | 11 | 0.851 | 0.33 | 76.7 |
 | 30 | 8 | 12 | 6 | 8 | switch_then_shock | 90.4 | 1 | 0.035 | 243 | 0 | 0.021 | 0.01 | 0.017 | 5 | 0.87 | 0.533 | 85.8 |
 
-[game-length-and-switch-round-length.csv](results/game-length-and-switch-round-length.csv), 15 of 117 rows shown
+[game-length-and-switch-round-length.csv](runs/game-length-and-switch-round-length.csv), 15 of 117 rows shown
 
-Plots: [gap](results/game-length-and-switch-round-gap.svg)
+Plots: [gap](runs/game-length-and-switch-round-gap.svg)
 
 ## Reading roughness
 
@@ -279,9 +279,9 @@ Plots: [gap](results/game-length-and-switch-round-gap.svg)
 | 8 | hedge_rule | 1 | 2 | 3592179 | 0.989 | 28567 |
 | 8 | hedge_rule | 1 | 3 | 3575383 | 0.992 | 31917 |
 
-[reading-roughness-roughness.csv](results/reading-roughness-roughness.csv), 15 of 36 rows shown
+[reading-roughness-roughness.csv](runs/reading-roughness-roughness.csv), 15 of 36 rows shown
 
-Plots: [output](results/reading-roughness-output.svg)
+Plots: [output](runs/reading-roughness-output.svg)
 
 ## Up and down
 
@@ -305,9 +305,9 @@ Plots: [output](results/reading-roughness-output.svg)
 | 2 | down_switch | fall_and_rise | scout_rule s=1 n=4 | 510 | 0.806 | 15 | 644 | 0.679 |
 | 2 | down_switch | fall_and_rise | scout_rule s=1 n=5 | 510 | 0.778 | 16 | 644 | 0.679 |
 
-[up-and-down-kinds.csv](results/up-and-down-kinds.csv), 15 of 135 rows shown
+[up-and-down-kinds.csv](runs/up-and-down-kinds.csv), 15 of 135 rows shown
 
-Plots: [gain](results/up-and-down-gain.svg)
+Plots: [gain](runs/up-and-down-gain.svg)
 
 ## Bayesian frontier
 
@@ -331,7 +331,7 @@ Plots: [gain](results/up-and-down-gain.svg)
 | no_change | bayesian 0.05 odds | 100 | 0.927 |
 | no_change | bayesian 0.1 odds | 100 | 0.878 |
 
-[bayesian-frontier-players.csv](results/bayesian-frontier-players.csv), 15 of 90 rows shown
+[bayesian-frontier-players.csv](runs/bayesian-frontier-players.csv), 15 of 90 rows shown
 
 ### pick
 
@@ -339,9 +339,9 @@ Plots: [gain](results/up-and-down-gain.svg)
 |---|---|---|---|---|
 | bayesian 0.01 odds | 0.937 | 0.944 | 0.943 | 0.0574 |
 
-[bayesian-frontier-pick.csv](results/bayesian-frontier-pick.csv)
+[bayesian-frontier-pick.csv](runs/bayesian-frontier-pick.csv)
 
-Plots: [planes](results/bayesian-frontier-planes.svg)
+Plots: [planes](runs/bayesian-frontier-planes.svg)
 
 ## Baseline order
 
@@ -365,7 +365,7 @@ Plots: [planes](results/bayesian-frontier-planes.svg)
 | no_change | uniform | 1000 | 0 | 2871500 |
 | one_shock | bayesian | 1000 | 0.961 | 3690344 |
 
-[baseline-order-outputs.csv](results/baseline-order-outputs.csv), 15 of 64 rows shown
+[baseline-order-outputs.csv](runs/baseline-order-outputs.csv), 15 of 64 rows shown
 
 ### orders
 
@@ -379,7 +379,7 @@ Plots: [planes](results/bayesian-frontier-planes.svg)
 | up_switch_then_down_switch | Up switch then down switch: Perfect > Discerning > Scout rule > Stayer > Uniform, holds |
 | up_switch_then_down_switch | Up switch then down switch: Complacent ≥ hedge rule, holds |
 
-[baseline-order-orders.csv](results/baseline-order-orders.csv)
+[baseline-order-orders.csv](runs/baseline-order-orders.csv)
 
 ## Reachable gain
 
@@ -394,7 +394,7 @@ Plots: [planes](results/bayesian-frontier-planes.svg)
 | switch_then_shock | complacent | 0.608 | 0.541 | 89 |  |
 | up_switch_then_down_switch | stayer | 0.48 | 0.382 | 79.6 | 0.862 |
 
-[reachable-gain-gains.csv](results/reachable-gain-gains.csv)
+[reachable-gain-gains.csv](runs/reachable-gain-gains.csv)
 
 ### explore-cost
 
@@ -404,7 +404,7 @@ Plots: [planes](results/bayesian-frontier-planes.svg)
 | scout_rule | 0.106 |
 | bayesian | 0.0275 |
 
-[reachable-gain-explore-cost.csv](results/reachable-gain-explore-cost.csv)
+[reachable-gain-explore-cost.csv](runs/reachable-gain-explore-cost.csv)
 
 ### lines
 
@@ -424,9 +424,9 @@ Plots: [planes](results/bayesian-frontier-planes.svg)
 | Up switch then down switch: Bayesian gain percentage 80% against a floor of 50%, holds |
 | Up switch then down switch: the Bayesian baseline moves on 0.86 of seeds against a floor of 0.5, holds |
 
-[reachable-gain-lines.csv](results/reachable-gain-lines.csv)
+[reachable-gain-lines.csv](runs/reachable-gain-lines.csv)
 
-Plots: [gains](results/reachable-gain-gains.svg)
+Plots: [gains](runs/reachable-gain-gains.svg)
 
 ## Jev checks
 
@@ -441,7 +441,7 @@ Plots: [gains](results/reachable-gain-gains.svg)
 | jev/decisionmodels/s1-pro-5 | 3.73 | 0.932 |
 | jev/jev-latest | 0 | 0 |
 
-[jev-checks-rounding.csv](results/jev-checks-rounding.csv)
+[jev-checks-rounding.csv](runs/jev-checks-rounding.csv)
 
 ### explore
 
@@ -454,7 +454,7 @@ Plots: [gains](results/reachable-gain-gains.svg)
 | jev/decisionmodels/s1-pro-5 | n/a | 18.2 |
 | jev/jev-latest | n/a | 19.7 |
 
-[jev-checks-explore.csv](results/jev-checks-explore.csv)
+[jev-checks-explore.csv](runs/jev-checks-explore.csv)
 
 ## Timestral checks
 
@@ -478,7 +478,7 @@ Plots: [gains](results/reachable-gain-gains.svg)
 | gap | 0 | 14 | 109 |  |
 | gap | 0 | 15 | 109 |  |
 
-[timestral-checks-gap-test.csv](results/timestral-checks-gap-test.csv), 15 of 62 rows shown
+[timestral-checks-gap-test.csv](runs/timestral-checks-gap-test.csv), 15 of 62 rows shown
 
 ### rounding
 
@@ -492,7 +492,7 @@ Plots: [gains](results/reachable-gain-gains.svg)
 | timestral/odds-bet-aware | 6.61 | 0.975 |
 | timestral/top-pick | 0 | 0 |
 
-[timestral-checks-rounding.csv](results/timestral-checks-rounding.csv)
+[timestral-checks-rounding.csv](runs/timestral-checks-rounding.csv)
 
 ### grid
 
@@ -514,9 +514,9 @@ Plots: [gains](results/reachable-gain-gains.svg)
 | 2 | one_shock | hedge_rule | 20 | 0.954 |
 | 2 | one_shock | timestral/explore-1 | 20 | 0.866 |
 
-[timestral-checks-grid.csv](results/timestral-checks-grid.csv), 15 of 165 rows shown
+[timestral-checks-grid.csv](runs/timestral-checks-grid.csv), 15 of 165 rows shown
 
-Plots: [gap-test](results/timestral-checks-gap-test.svg)
+Plots: [gap-test](runs/timestral-checks-gap-test.svg)
 
 ## Bare harness
 
@@ -540,7 +540,7 @@ Plots: [gap-test](results/timestral-checks-gap-test.svg)
 | anthropic/claude-sonnet-5-5 | low | compute | down_switch | 0.606 | 0.513 | 0.699 | 20 | 0 | 0.0138 |
 | anthropic/claude-sonnet-5-5 | low | none | one_shock | 0.785 | 0.741 | 0.823 | 20 | 0 | 0 |
 
-[bare-harness-scores.csv](results/bare-harness-scores.csv), 15 of 16 rows shown
+[bare-harness-scores.csv](runs/bare-harness-scores.csv), 15 of 16 rows shown
 
 ### gaps
 
@@ -553,7 +553,7 @@ Plots: [gap-test](results/timestral-checks-gap-test.svg)
 | anthropic/claude-sonnet-5-5 (low) | compute | notes,compute | 0.0135 | -0.00692 | 0.0336 | 20 | no |
 | anthropic/claude-sonnet-5-5 (low) | none | notes,compute | -0.0457 | -0.0924 | 0.00287 | 20 | no |
 
-[bare-harness-gaps.csv](results/bare-harness-gaps.csv)
+[bare-harness-gaps.csv](runs/bare-harness-gaps.csv)
 
 ## Tool choice
 
@@ -566,7 +566,7 @@ Plots: [gap-test](results/timestral-checks-gap-test.svg)
 | anthropic/claude-haiku-5-5 | off | auto | one_shock | 0.411 | 0.377 | 0.447 | 20 | 0.958 |
 | anthropic/claude-haiku-5-5 | off | auto | down_switch | 0.307 | 0.268 | 0.352 | 20 | 0.97 |
 
-[tool-choice-scores.csv](results/tool-choice-scores.csv)
+[tool-choice-scores.csv](runs/tool-choice-scores.csv)
 
 ### gaps
 
@@ -574,7 +574,7 @@ Plots: [gap-test](results/timestral-checks-gap-test.svg)
 |---|---|---|---|---|---|---|---|
 | anthropic/claude-haiku-5-5 (off) | auto | any | -0.0544 | -0.0958 | -0.0136 | 20 | yes |
 
-[tool-choice-gaps.csv](results/tool-choice-gaps.csv)
+[tool-choice-gaps.csv](runs/tool-choice-gaps.csv)
 
 ## Rolling conversation
 
@@ -595,7 +595,7 @@ Plots: [gap-test](results/timestral-checks-gap-test.svg)
 | anthropic/claude-sonnet-5-5 | low | yes | one_shock | 0.846 | 0.807 | 0.884 | 20 |
 | anthropic/claude-sonnet-5-5 | low | yes | down_switch | 0.665 | 0.557 | 0.772 | 20 |
 
-[rolling-conversation-scores.csv](results/rolling-conversation-scores.csv)
+[rolling-conversation-scores.csv](runs/rolling-conversation-scores.csv)
 
 ### gaps
 
@@ -604,7 +604,7 @@ Plots: [gap-test](results/timestral-checks-gap-test.svg)
 | anthropic/claude-haiku-5-5 (off) | yes | no | -0.162 | -0.203 | -0.116 | 20 | yes |
 | anthropic/claude-sonnet-5-5 (low) | yes | no | 0.0085 | -0.0379 | 0.0521 | 20 | no |
 
-[rolling-conversation-gaps.csv](results/rolling-conversation-gaps.csv)
+[rolling-conversation-gaps.csv](runs/rolling-conversation-gaps.csv)
 
 ### tokens
 
@@ -615,9 +615,9 @@ Plots: [gap-test](results/timestral-checks-gap-test.svg)
 | anthropic/claude-sonnet-5-5 | 0 | 87846 | 2196 |
 | anthropic/claude-sonnet-5-5 | 1 | 957023 | 23705 |
 
-[rolling-conversation-tokens.csv](results/rolling-conversation-tokens.csv)
+[rolling-conversation-tokens.csv](runs/rolling-conversation-tokens.csv)
 
-Plots: [tokens](results/rolling-conversation-tokens.svg)
+Plots: [tokens](runs/rolling-conversation-tokens.svg)
 
 ## Warm up
 
@@ -632,7 +632,7 @@ Plots: [tokens](results/rolling-conversation-tokens.svg)
 | anthropic/claude-sonnet-5-5 | low |  | no_change | 0.869 | 0.84 | 0.892 | 20 |  |
 | anthropic/claude-sonnet-5-5 | low |  | down_switch | 0.632 | 0.539 | 0.715 | 19 |  |
 
-[warm-up-scores.csv](results/warm-up-scores.csv)
+[warm-up-scores.csv](runs/warm-up-scores.csv)
 
 ### gaps
 
@@ -640,7 +640,7 @@ Plots: [tokens](results/rolling-conversation-tokens.svg)
 |---|---|---|---|---|---|
 | anthropic/claude-haiku-5-5 (off) | complacent:5 | 0.26 | 0.208 | 0.315 | 20 |
 
-[warm-up-gaps.csv](results/warm-up-gaps.csv)
+[warm-up-gaps.csv](runs/warm-up-gaps.csv)
 
 ## Cost per run
 
@@ -652,7 +652,7 @@ Plots: [tokens](results/rolling-conversation-tokens.svg)
 | anthropic/claude-sonnet-5-5 | low | llm | example | 40 | 160 | 82383 | 4318 | 6231 | 1692 | 0.948 | 0 |  | seeds | 0.00313 |
 | anthropic/claude-haiku-5-5 | off | llm | example | 40 | 1139 | 204248 | 26240 | 15724 | 0 | 0.882 | 0 |  | repeats | 0.959 |
 
-[cost-per-run-cost.csv](results/cost-per-run-cost.csv)
+[cost-per-run-cost.csv](runs/cost-per-run-cost.csv)
 
 ### tokens
 
@@ -661,6 +661,6 @@ Plots: [tokens](results/rolling-conversation-tokens.svg)
 | anthropic/claude-haiku-5-5 | 28.3 | 5058 |
 | anthropic/claude-sonnet-5-5 | 4.01 | 2060 |
 
-[cost-per-run-tokens.csv](results/cost-per-run-tokens.csv)
+[cost-per-run-tokens.csv](runs/cost-per-run-tokens.csv)
 
-Plots: [tokens](results/cost-per-run-tokens.svg)
+Plots: [tokens](runs/cost-per-run-tokens.svg)

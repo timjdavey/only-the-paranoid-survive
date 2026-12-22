@@ -16,9 +16,9 @@ from .keys import keys_in, label
 from .pilot import write_pilot
 from .runs import load_runs, mean_over_epochs, report_lines
 from .scores import load_recognition
-from .tables import write_results
+from .tables import write_plots, write_results
 
-SUBCOMMANDS = ("results", "pilot", "cost", "gap")
+SUBCOMMANDS = ("results", "plots", "pilot", "cost", "gap")
 DEFAULT_MODELS = Path("configs/models/poc.toml")
 DEFAULT_PRICES = Path("configs/prices.toml")
 
@@ -41,7 +41,7 @@ def parser() -> argparse.ArgumentParser:
     commands = top.add_subparsers(dest="command", required=True)
     results = commands.add_parser("results", help="write the results page, its CSV and plots")
     results.add_argument("logs", nargs="*", type=Path, default=[Path("logs")])
-    results.add_argument("--out", type=Path, default=Path("docs/results"))
+    results.add_argument("--out", type=Path, default=Path("analysis/poc"))
     results.add_argument("--name", default="poc")
     results.add_argument("--models", type=Path, default=None)
     results.add_argument("--recognition", type=Path, default=Path("logs/pilot/recognition.csv"))
@@ -49,9 +49,15 @@ def parser() -> argparse.ArgumentParser:
     results.add_argument("--eci-read-on", dest="eci_read_on", type=date.fromisoformat, default=None)
     results.add_argument("--dry-run", dest="dry_run", action="store_true")
     results.set_defaults(handler=run_results)
+    plots = commands.add_parser("plots", help="draw a results folder's plots again from its runs.csv, with no log")
+    plots.add_argument("folder", nargs="?", type=Path, default=Path("analysis/poc"))
+    plots.add_argument("--models", type=Path, default=None)
+    plots.add_argument("--eci-read-on", dest="eci_read_on", type=date.fromisoformat, default=None)
+    plots.add_argument("--dry-run", dest="dry_run", action="store_true")
+    plots.set_defaults(handler=run_plots)
     pilot = commands.add_parser("pilot", help="write pilot results from the pilot cells")
     pilot.add_argument("--logs", type=Path, default=Path("logs/pilot"))
-    pilot.add_argument("--out", type=Path, default=Path("docs/pilot"))
+    pilot.add_argument("--out", type=Path, default=Path("analysis/pilot"))
     pilot.add_argument("--main", type=Path, default=None)
     pilot.add_argument("--dry-run", dest="dry_run", action="store_true")
     pilot.set_defaults(handler=run_pilot)
@@ -96,6 +102,14 @@ def run_results(args: argparse.Namespace) -> int:
         eci_read_on=args.eci_read_on,
         dry_run=args.dry_run,
     )
+    print(("Would write:" if args.dry_run else "Wrote:") + "".join(f"\n  {path}" for path in paths))
+    return 0
+
+
+def run_plots(args: argparse.Namespace) -> int:
+    if not (args.folder / "runs.csv").exists():
+        raise ValueError(f"no runs.csv in {args.folder}, so there is nothing to draw from")
+    paths = write_plots(args.folder, models=models_of(args.models), eci_read_on=args.eci_read_on, dry_run=args.dry_run)
     print(("Would write:" if args.dry_run else "Wrote:") + "".join(f"\n  {path}" for path in paths))
     return 0
 

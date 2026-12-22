@@ -49,7 +49,7 @@ def tables(text: str, heading: str | None = None) -> list[list[dict[str, str]]]:
 
 def page(runs, out, name="t", **kwargs) -> str:
     write_results(runs, out, name, **kwargs)
-    return (out / f"{name}.md").read_text()
+    return (out / "README.md").read_text()
 
 
 CROSS = ("Sensitivity", "Public gap", "Skin sensitivity", "Noise threshold, ")

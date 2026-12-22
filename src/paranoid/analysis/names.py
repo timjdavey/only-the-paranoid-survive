@@ -22,6 +22,7 @@ DEFAULTS: dict[str, Any] = {
     "tool_choice": "any",
     "inertia": None,
 }
+PLAYED = ("tools", "warm_up", "rolling", "tool_choice")  # how a model is played, which rows of one plot may differ in
 VERSIONS = ("prompt_hash", "generator_version", "release")  # named only where two settings on the page differ
 SLUG_RUN = re.compile(r"[^a-z0-9._]+")
 
@@ -40,6 +41,11 @@ def knob(name: str, value: Any) -> str:
 def off_default(setting: Setting) -> list[str]:
     """The knobs off their default, in field order, as a heading names them."""
     return [knob(name, getattr(setting, name)) for name, default in DEFAULTS.items() if is_off(setting, name, default)]
+
+
+def played(setting: Setting) -> list[str]:
+    """The knobs of `PLAYED` off their default, as a heading names them."""
+    return [knob(name, getattr(setting, name)) for name in PLAYED if is_off(setting, name, DEFAULTS[name])]
 
 
 def is_off(setting: Setting, name: str, default: Any) -> bool:

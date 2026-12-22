@@ -28,7 +28,7 @@ COLUMNS = {
 
 
 def table(out: Path, section: str, name: str) -> pd.DataFrame:
-    return pd.read_csv(out / "results" / f"{section}-{name}.csv")
+    return pd.read_csv(out / "runs" / f"{section}-{name}.csv")
 
 
 def keep(*scenarios, seeds=range(5)):
@@ -69,7 +69,7 @@ def test_ai5_up_against_down(logs, tmp_path, helpers):
     sleeper = table(out, "up-against-down", "sleeper").set_index("scenario")
     assert sleeper.loc["up_switch", "reached_share"] == 0.5 and sleeper.loc["up_switch", "median_round"] == 11
     assert "one_shock − down_switch" in table(out, "up-against-down", "gaps")["pair"].tolist()
-    assert "_Inertia needs --main._" in (out / "results.md").read_text()
+    assert "_Inertia needs --main._" in (out / "README.md").read_text()
 
 
 def test_ai6_channel_order(tmp_path):

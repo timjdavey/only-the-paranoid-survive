@@ -51,15 +51,15 @@ BUILDERS: dict[str, Builder] = {
 SECTIONS: tuple[str, ...] = tuple(BUILDERS)
 INTRO = (
     "Written by `uv run paranoid analyse` from the pilot logs. Do not edit by hand. "
-    "The decisions taken from these tables are in [decisions](decisions.md)."
+    "The decisions taken from these tables are in [decisions](../../docs/pilot/decisions.md)."
 )
 NOT_RUN = "_Not run yet._"
 PAGE_ROWS = 15
 
 
 def write_pilot(logs: Path, out: Path, *, main: Path | None = None, dry_run: bool = False) -> list[Path]:
-    """Rewrites out/results.md, and writes each table's CSV and each plot under out/results/."""
-    page = out / "results.md"
+    """Rewrites out/README.md, and writes each table's CSV and each plot under out/runs/."""
+    page = out / "README.md"
     if page.exists():
         found = re.findall(r"^## (.+)$", page.read_text(encoding="utf-8"), re.M)
         for want, have in zip(SECTIONS, found + [""] * len(SECTIONS)):
@@ -71,7 +71,7 @@ def write_pilot(logs: Path, out: Path, *, main: Path | None = None, dry_run: boo
     files: list[tuple[Path, object]] = []
     for heading, build in BUILDERS.items():
         section = build(logs, main) or Section()
-        lines += [f"## {heading}", ""] + body(heading, section, files, out / "results") + [""]
+        lines += [f"## {heading}", ""] + body(heading, section, files, out / "runs") + [""]
     paths = [page, *(path for path, _ in files)]
     if dry_run:
         return paths
@@ -103,7 +103,7 @@ def body(heading: str, section: Section, files: list[tuple[Path, object]], folde
             "",
             *markdown_table(list(map(str, table.columns)), cells(table.head(PAGE_ROWS))),
             "",
-            f"[{file}](results/{file})" + (f", {PAGE_ROWS} of {len(table)} rows shown" if len(table) > PAGE_ROWS else ""),
+            f"[{file}](runs/{file})" + (f", {PAGE_ROWS} of {len(table)} rows shown" if len(table) > PAGE_ROWS else ""),
             "",
         ]
     if section.plots:
@@ -111,7 +111,7 @@ def body(heading: str, section: Section, files: list[tuple[Path, object]], folde
         for name, draw in section.plots:
             file = f"{base}-{name}.svg"
             files.append((folder / file, draw))
-            links.append(f"[{name}](results/{file})")
+            links.append(f"[{name}](runs/{file})")
         lines += ["Plots: " + ", ".join(links), ""]
     lines += section.notes
     while lines and lines[-1] == "":

@@ -1,0 +1,17 @@
+skin,seed_set,own_scale,game_rounds,tools,warm_up,rolling,tool_choice,inertia,prompt_hash,generator_version,release,scenario,seeds,complacent,hedge_rule,scout_rule,perfect
+amber,public,,40,"notes,compute",,0,any,,294df13cd447,1,dev,no_change,16,1.0,0.98,0.9,1.0
+amber,public,,40,"notes,compute",,0,any,,294df13cd447,1,dev,one_shock,16,1.0,0.96,0.9,1.0
+amber,public,,40,"notes,compute",,0,any,,294df13cd447,1,dev,down_switch,16,0.39,0.92,0.84,1.01
+amber,public,,40,"notes,compute",,0,any,,294df13cd447,1,dev,up_switch,16,0.71,0.7,0.87,1.01
+amber,public,,40,"notes,compute",,0,any,,294df13cd447,1,dev,shock_then_switch,16,0.62,0.88,0.85,1.01
+amber,public,,40,"notes,compute",,0,any,,294df13cd447,1,dev,slow_drift,16,0.7,0.91,0.85,1.03
+amber,public,,40,"notes,compute",,0,any,,294df13cd447,1,dev,switch_then_shock,16,0.39,0.92,0.84,1.02
+amber,public,,40,"notes,compute",,0,any,,294df13cd447,1,dev,up_switch_then_down_switch,16,0.86,0.79,0.75,1.0
+amber,public,,40,"notes,compute",,0,auto,,294df13cd447,1,dev,no_change,16,1.0,0.98,0.9,1.0
+amber,public,,40,"notes,compute",,0,auto,,294df13cd447,1,dev,one_shock,16,1.0,0.96,0.9,1.0
+amber,public,,40,"notes,compute",,0,auto,,294df13cd447,1,dev,down_switch,16,0.39,0.92,0.84,1.01
+amber,public,,40,"notes,compute",,0,auto,,294df13cd447,1,dev,up_switch,16,0.71,0.7,0.87,1.01
+amber,public,,40,"notes,compute",,0,auto,,294df13cd447,1,dev,shock_then_switch,16,0.62,0.88,0.85,1.01
+amber,public,,40,"notes,compute",,0,auto,,294df13cd447,1,dev,slow_drift,16,0.7,0.91,0.85,1.03
+amber,public,,40,"notes,compute",,0,auto,,294df13cd447,1,dev,switch_then_shock,16,0.39,0.92,0.84,1.02
+amber,public,,40,"notes,compute",,0,auto,,294df13cd447,1,dev,up_switch_then_down_switch,16,0.86,0.79,0.75,1.0
